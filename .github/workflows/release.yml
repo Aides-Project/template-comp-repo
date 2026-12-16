@@ -1,0 +1,9 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  component:
+    uses: Aides-Project/components/.github/workflows/release.yml@d0e61e71229c34a342ee1a2337ad1026d0e8f0ea
