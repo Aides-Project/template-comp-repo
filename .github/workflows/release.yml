@@ -6,4 +6,4 @@ permissions:
   contents: write
 jobs:
   component:
-    uses: Aides-Project/components/.github/workflows/release.yml@85825e0a2c09f1f55bbec3be90db24d296250c60
+    uses: Aides-Project/components/.github/workflows/release.yml@b58845d235b7188a2ed166bd270c2f92950e85e4
