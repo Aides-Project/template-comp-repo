@@ -9,7 +9,9 @@ Create a repository with **Use this template**. Clone the generated repository a
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
+export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node .aides-tools/cli/index.mts inspect
+node .aides-tools/cli/index.mts locales
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts test
 node --test test/*.test.mjs
@@ -17,7 +19,7 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/main/specifications/v1) for capabilities and package limits.
+For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/e6da5d17956156016c8ec64d74f59d98f47a3227/specifications/v1) for capabilities and package limits.
 
 ## Publish your own component
 
@@ -50,11 +52,11 @@ node .aides-tools/cli/index.mts preview component widgets/summary.json empty - e
 The generated English file matches [the example](examples/locales/en.json).
 The [optional translation](examples/locales/zh-Hans.json) can be partial.
 Set AIDES_DESKTOP to an isolated debug executable for offline previews.
-Run the original template tests with AIDES_COMPONENT_CLI pointing to the v3
-CLI to repeat generation and archive verification in a temporary directory.
+The tests use AIDES_COMPONENT_CLI from the setup above to repeat generation
+and archive verification in a temporary directory.
 
 ## Contract checks
 
 Start with the smallest entry. Use native presentation 4 for typed controls and require Aides 0.8.0 or later for new capabilities. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/f03f5dccee3d99d7ae541014ed22cc97dadfaa89/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/e6da5d17956156016c8ec64d74f59d98f47a3227/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
