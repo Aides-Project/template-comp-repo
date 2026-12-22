@@ -24,6 +24,7 @@ function project(t) {
 test('The optional host v1 contract is scoped and packages without its fixtures', {skip: !cli}, t => {
   const dir = project(t)
   const info = run(dir, ['inspect', 'component', 'operations.d.ts'])
+  assert.equal(info.manifest.minAidesVersion, '0.8.0')
   assert.deepEqual(info.hostOperations, [{
     connector: 'files', operation: 'inspect', adapter: 'host', capability: 'file', action: 'read', version: 1
   }])
@@ -40,6 +41,17 @@ test('The optional host v1 contract is scoped and packages without its fixtures'
   assert.equal(run(dir, ['verify', archive, archive + '.sha256']).sha256, contracts.sha256)
 })
 
+test('Host v1 accepts later 0.8 patch releases', {skip: !cli}, t => {
+  const dir = project(t)
+  const path = join(dir, 'component/component.json')
+  const manifest = JSON.parse(readFileSync(path))
+  manifest.minAidesVersion = '0.8.9'
+  writeFileSync(path, JSON.stringify(manifest))
+  const pkg = run(dir, ['package'])
+  const archive = join('dist', pkg.filename)
+  assert.equal(run(dir, ['verify', archive, archive + '.sha256']).sha256, pkg.sha256)
+})
+
 test('Packaging rejects downgraded or broadened host declarations', {skip: !cli}, t => {
   const dir = project(t)
   const manifest = join(dir, 'component/component.json')
@@ -54,7 +66,7 @@ test('Packaging rejects downgraded or broadened host declarations', {skip: !cli}
     assert.equal(error.field, 'connector/files.json#/operations/0/' + field)
     writeFileSync(path, original)
   }
-  reject(manifest, m => m.minAidesVersion = '0.8.9', 'execution')
+  reject(manifest, m => m.minAidesVersion = '0.7.999', 'execution')
   reject(connector, c => c.operations[0].execution.version = 2, 'execution/version')
   reject(connector, c => c.operations[0].effects.push('update'), 'effects')
   reject(connector, c => c.operations[0].availability.push('script'), 'availability')

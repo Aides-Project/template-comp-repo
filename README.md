@@ -57,7 +57,7 @@ and archive verification in a temporary directory.
 
 ## Contract checks
 
-Start with the smallest entry. Native presentation 4 needs Aides 0.8.0 or later. Host v1 operations require at least 0.9.0. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
+Start with the smallest entry. Native presentation 4 and host v1 operations require Aides 0.8.0 or later. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
 
 Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/e6da5d17956156016c8ec64d74f59d98f47a3227/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
 
@@ -65,7 +65,8 @@ Use a disposable debug AidesServer and the [isolated developer flow](https://git
 
 The [standalone example](examples/host/component/connector/files.json) asks for
 read access to a selected directory. Its synthetic file reference and size
-demonstrate the contract in the [host operation matrix](https://github.com/Aides-Project/components/blob/e6da5d17956156016c8ec64d74f59d98f47a3227/specifications/v1/README.md#host-09-operations).
+demonstrate the contract in the host operation matrix in
+`.aides-tools/specifications/v1/README.md`.
 These commands check the declarations offline. They leave the Writing Skill unchanged.
 
 ~~~sh
@@ -85,8 +86,12 @@ under component/connector/, link them in component/component.json and add
 test/fixtures/contracts.json for the shared workflow. Replace the starter
 tests and remove unused examples when creating your own package.
 
-Keep schemaVersion 1 and set minAidesVersion to at least 0.9.0 for host
-operations. Use execution.version 1. Read the pinned schemas/v1/host.json
+Keep schemaVersion 1 and set minAidesVersion to at least 0.8.0 for host
+operations. Use execution.version 1. The client and server must both advertise
+`file` version 1 in `hostCapabilities` for this example. Check every capability
+in the installation’s `hostRequirements` and request an upgrade if any are
+missing or incompatible. Access still requires a separate grant.
+Read the pinned schemas/v1/host.json
 and sdk/typescript/index.d.ts before choosing effects, callers and resources.
 The pinned publisher blocks host operations in the legacy production catalog.
 Use an isolated compatible test catalog until a supported distribution path is available.
