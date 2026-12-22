@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add an optional scoped host contract with caller, shape and packaging tests.
 - Pin host v1 tooling for checks and releases. Preserve the original Skill archive.
 - Document isolated host checks, caller restrictions and typed native controls.
 
