@@ -1,6 +1,6 @@
 # Writing
 
-This Aides component edits a supplied paragraph. Install the validated ZIP locally, enable Edit prose in one Area and select it in a Chat. Try the synthetic paragraph in [the fixture](test/fixtures/edit.json). The Skill needs no network, script or file permission.
+This Aides component edits a supplied paragraph. Test Edit prose in a disposable debug workspace, enable it in one Area and select it in a Chat. Try the synthetic paragraph in [the fixture](test/fixtures/edit.json). The Skill needs no network, script or file permission.
 
 ## Develop a component
 
@@ -23,28 +23,28 @@ For this example the output is dist/writing-1.0.0.zip. Inspect and install the f
 
 Replace the sample and its tests. Protect the release tag and pin the two reusable workflows to one reviewed commit. After the manifest and changelog agree, run the checks above in a clean clone. With release approval, push the matching vX.Y.Z tag. The independent release workflow verifies the draft ZIP and checksum before publishing them on GitHub. Check both assets and the commit before sharing the repository URL.
 
-Your package can be installed from your GitHub repository or as a local ZIP. No Aides registry registration, signing credentials or storage accounts are needed. The official Aides catalog is reserved for verified organization repositories. A fork with the same manifest ID has its own installation, bindings and permissions.
+Production Aides only installs from its official signed catalog. Use local archives solely for isolated development. No Aides registry registration, signing credentials or storage accounts are needed. The official Aides catalog is reserved for verified organization repositories. A fork with the same manifest ID has its own installation, bindings and permissions.
 
 ## Component languages
 
-Native presentation 3 requires Aides 0.7.0. Keep complete English source messages in
+Native presentation 4 requires Aides 0.8.0. Keep complete English source messages in
 `component/locales/en.json`. Add a canonical language file such as `fr.json`
 with the same keys. Missing translations use English. Keep IDs, option values,
 paths, operation inputs, and approval details unchanged. Check coverage with
-`node ../components/cli/index.mts locales component` in a sibling development checkout.
-Use that checkout for all v3 commands until the reviewed workflow pin includes v3.
+`node .aides-tools/cli/index.mts locales component` with the pinned checkout.
+
 
 ### Try a View and Widget
 
-From a disposable copy with a sibling checkout of the v3 tools, run
+From a disposable copy with the pinned checkout, run
 
 ~~~sh
-node ../components/cli/index.mts add component view overview
-node ../components/cli/index.mts add component widget summary
+node .aides-tools/cli/index.mts add component view overview
+node .aides-tools/cli/index.mts add component widget summary
 cp examples/locales/zh-Hans.json component/locales/
-node ../components/cli/index.mts locales component
-node ../components/cli/index.mts preview component views/overview.json normal - zh-Hans
-node ../components/cli/index.mts preview component widgets/summary.json empty - en
+node .aides-tools/cli/index.mts locales component
+node .aides-tools/cli/index.mts preview component views/overview.json normal - zh-Hans
+node .aides-tools/cli/index.mts preview component widgets/summary.json empty - en
 ~~~
 
 The generated English file matches [the example](examples/locales/en.json).
@@ -52,3 +52,9 @@ The [optional translation](examples/locales/zh-Hans.json) can be partial.
 Set AIDES_DESKTOP to an isolated debug executable for offline previews.
 Run the original template tests with AIDES_COMPONENT_CLI pointing to the v3
 CLI to repeat generation and archive verification in a temporary directory.
+
+## Contract checks
+
+Start with the smallest entry. Use native presentation 4 for typed controls and require Aides 0.8.0 or later for new capabilities. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
+
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/f03f5dccee3d99d7ae541014ed22cc97dadfaa89/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
