@@ -19,7 +19,7 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/e6da5d17956156016c8ec64d74f59d98f47a3227/specifications/v1) for capabilities and package limits.
+For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/e1337eb75ffa3eab055106543100abb69d5bdae2/specifications/v1) for capabilities and package limits.
 
 ## Publish your own component
 
@@ -59,7 +59,7 @@ and archive verification in a temporary directory.
 
 Start with the smallest entry. Native presentation 4 and host v1 operations require Aides 0.8.0 or later. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/e6da5d17956156016c8ec64d74f59d98f47a3227/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/e1337eb75ffa3eab055106543100abb69d5bdae2/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
 
 ### Try a host v1 operation
 
