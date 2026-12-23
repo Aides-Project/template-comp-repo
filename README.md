@@ -19,7 +19,7 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/5e3d8703b6fb866105a1fd88a3a529104d2b8a6e/specifications/v1) for capabilities and package limits.
+For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/1e0dbc31301348e69835eaa5a08df7d876e994f8/specifications/v1) for capabilities and package limits.
 
 ### Prepare a new package
 
@@ -82,7 +82,7 @@ and archive verification in a temporary directory.
 
 Start with the smallest entry. Native presentation 4 and host v1 operations require Aides 0.8.0 or later. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/5e3d8703b6fb866105a1fd88a3a529104d2b8a6e/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
 
 ### Try a host v1 operation
 
@@ -151,7 +151,7 @@ node --test test/oauth.test.mjs
 
 Expect one `oauth.demo` match and ten contract cases. The offline command
 checks structure and source agreement only. For an end-to-end test, use the
-[isolated signed mirror](https://github.com/Aides-Project/components/blob/5e3d8703b6fb866105a1fd88a3a529104d2b8a6e/registry/README.md#exercise-the-oauth-mirror-offline)
+[isolated signed mirror](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/registry/README.md#exercise-the-oauth-mirror-offline)
 with the verified ZIP, a disposable workspace and a simulated provider.
 The demo has no live registration. A local import or fork cannot inherit a
 trusted installation's access.
@@ -163,7 +163,7 @@ Install from the isolated catalog, connect a test account, bind the
 before granting, after granting and after revocation. Only the middle
 attempt should return a title. Check English, Simplified Chinese and the
 English fallback. For a new service, follow the
-[OAuth profile review](https://github.com/Aides-Project/components/blob/5e3d8703b6fb866105a1fd88a3a529104d2b8a6e/specifications/oauth/v1/README.md)
+[OAuth profile review](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/specifications/oauth/v1/README.md)
 before adapting the connector.
 
 ### Try an Apple service offline
