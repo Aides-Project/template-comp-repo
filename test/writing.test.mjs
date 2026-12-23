@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
 import sample from './fixtures/edit.json' with {type:'json'}
+import { cli } from './tools.mjs'
 
 test('The writing entry includes missing-input handling and a preservation rule', () => {
   const entry = manifest.skills.find(s => s.id === 'example')
@@ -16,11 +17,9 @@ test('The writing entry includes missing-input handling and a preservation rule'
   }
 })
 
-test('The starter still builds the original permission-free Skill archive', {
-  skip: !process.env.AIDES_COMPONENT_CLI
-}, () => {
+test('The starter still builds the original permission-free Skill archive', () => {
   const run = command => JSON.parse(execFileSync(process.execPath,
-    [process.env.AIDES_COMPONENT_CLI, command, 'component', '--json'],
+    [cli, command, 'component', '--json'],
     {cwd: new URL('../', import.meta.url), encoding: 'utf8'}))
   const info = run('inspect')
   assert.equal(info.manifest.minAidesVersion, '0.5.0')

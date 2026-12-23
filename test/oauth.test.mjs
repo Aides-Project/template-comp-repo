@@ -1,26 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { fileURLToPath } from 'node:url'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { cli, project } from './tools.mjs'
 
-const cli = process.env.AIDES_COMPONENT_CLI ?? fileURLToPath(new URL('../.aides-tools/cli/index.mts', import.meta.url))
 const example = new URL('../examples/oauth/', import.meta.url)
 const read = path => JSON.parse(readFileSync(path))
-
-function project(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'oauth-example-'))
-  t.after(() => rmSync(dir, {recursive: true, force: true}))
-  cpSync(example, dir, {recursive: true})
-  function run(args, expectedStatus = 0) {
-    const result = spawnSync(process.execPath, [cli, ...args, '--json'], {cwd: dir, encoding: 'utf8'})
-    assert.equal(result.status, expectedStatus, result.stderr || result.stdout)
-    return JSON.parse(expectedStatus ? result.stderr : result.stdout)
-  }
-  return {dir, run}
-}
 
 test('The demo reads only on an explicit View action and shows just the title', () => {
   const page = read(new URL('component/views/panel.json', example))
@@ -36,7 +21,7 @@ test('The demo reads only on an explicit View action and shows just the title', 
 })
 
 test('The standalone archive has a scoped service read and bilingual View', t => {
-  const {run} = project(t)
+  const {run} = project(t, example)
   const info = run(['inspect'])
   assert.deepEqual(info.hostOperations, [{
     connector: 'demo', operation: 'items', adapter: 'host', version: 1,
@@ -59,7 +44,7 @@ test('The standalone archive has a scoped service read and bilingual View', t =>
 })
 
 test('OAuth tooling matches the external registration and rejects a fork or wider access', t => {
-  const {dir, run} = project(t)
+  const {dir, run} = project(t, example)
   const fixtures = join(dirname(cli), '../conformance/oauth')
   const payload = join(fixtures, 'payload.json')
   const source = join(fixtures, 'source.json')
