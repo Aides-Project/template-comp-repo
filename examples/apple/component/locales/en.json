@@ -8,5 +8,9 @@
   "panel.error": "Check the selected Mac and its dictionary settings.",
   "field.term": "Word or phrase",
   "action.lookup": "Look up",
-  "field.definition": "Definition"
+  "field.definition": "Definition",
+  "field.match": "System dictionary · first match",
+  "field.found": "Match found",
+  "field.truncated": "Definition shortened",
+  "guide.missing": "If there is no match, check which dictionaries are enabled on the selected Mac."
 }

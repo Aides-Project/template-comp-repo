@@ -166,10 +166,16 @@ before adapting the connector.
 ### Try an Apple service offline
 
 The [lookup example](examples/apple/component) has a single **Look up**
-button. A View passes one word or phrase of up to 64 characters. Only the
-definition appears in the result. The synthetic cases use the input and
-output of the pinned `apple.dictionary.lookup` conformance example. Check
-the actual adapter's field contract before using a live service.
+button. Only a click sends `text` to the selected Mac. Enter one word or
+phrase of up to 256 UTF-16 units. The View omits `offset` to look up the
+whole selection. A selection tool can supply a zero-based UTF-16 offset
+inside the original text to detect a term. Never send surrounding text.
+
+The reply contains `source` (always `system`), `term`, `found`, `definition`
+and `truncated`. The View labels the first system match and indicates
+whether the definition was shortened. A miss returns an empty definition.
+Check enabled dictionaries on the selected Mac. Keep the result as plain
+text. Do not store or forward system definitions.
 
 ~~~sh
 demo=examples/apple/component
@@ -178,12 +184,12 @@ node "$AIDES_COMPONENT_CLI" validate "$demo"
 node "$AIDES_COMPONENT_CLI" locales "$demo"
 node "$AIDES_COMPONENT_CLI" test "$demo" examples/apple/contracts.json
 node "$AIDES_COMPONENT_CLI" package "$demo" dist/apple
-zip=dist/apple/lookup-example-1.0.0.zip
+zip=dist/apple/lookup-example-1.0.1.zip
 node "$AIDES_COMPONENT_CLI" verify "$zip" "$zip.sha256"
 node --test test/apple.test.mjs
 ~~~
 
-Expect `hostRequirements` of `{"apple":1}`, one View-only read, 13 cases
+Expect `hostRequirements` of `{"apple":1}`, one View-only read, 20 cases
 and complete English and Simplified Chinese messages. The offline checks
 need no device grant. With a compatible debug server and runner, set
 `AIDES_DEBUG_SERVER` to the absolute executable path and run

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align the optional lookup example 1.0.1 with the device input and five-field response. Show the first system match and truncation status.
+
 - Add a removable Apple host v1 lookup View with English and Simplified Chinese, scoped contract cases and package rejection tests. Keep the original Skill archive unchanged.
 - Verify reusable workflow pins together and run the template tests with the same tools locally and in CI.
 - Document new repository setup, Apple service negotiation, account isolation and file handoff.

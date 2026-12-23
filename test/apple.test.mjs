@@ -23,12 +23,17 @@ test('The example narrows the shared lookup contract to one explicit View action
   assert.equal(page.actions.length, 1)
   const [action] = page.actions
   assert.equal(action.operation, 'lookup')
-  assert.deepEqual(action.input, {term: '$state.term'})
+  assert.deepEqual(action.input, {text: '$state.term'})
   assert.ok(page.layout.some(node => node.type === 'binding'))
-  assert.ok(page.layout.some(node => node.type === 'input' && node.id === 'term'))
+  assert.ok(page.layout.some(node => node.type === 'input' && node.id === 'term' && node.required))
   assert.deepEqual(page.layout.filter(node => node.action).map(node => [node.type, node.action]),
     [['button', action.id], ['result', action.id]])
-  assert.deepEqual(page.layout.find(node => node.type === 'result').fields, ['definition'])
+  const result = page.layout.find(node => node.type === 'result')
+  assert.equal(result.title, '@l10n:field.match')
+  assert.deepEqual(result.fields, ['term', 'found', 'definition', 'truncated'])
+  assert.deepEqual(Object.keys(result.columns), result.fields)
+  assert.deepEqual(read(new URL('contracts.json', example)),
+    read(join(dirname(cli), '../conformance/apple/contracts.json')))
 })
 
 test('The standalone Apple ZIP requires host v1 and contains only the bilingual View and connector', t => {
@@ -47,7 +52,7 @@ test('The standalone Apple ZIP requires host v1 and contains only the bilingual 
   assert.deepEqual(locales.unused, [])
   for (const language of ['en', 'zh-Hans']) assert.deepEqual(locales.coverage[language].missing, [])
   const contracts = run(['test', 'component', 'contracts.json'])
-  assert.equal(contracts.cases, 13)
+  assert.equal(contracts.cases, 20)
   const archive = join('dist', run(['package']).filename)
   const verified = run(['verify', archive, archive + '.sha256'])
   assert.equal(verified.sha256, contracts.sha256)

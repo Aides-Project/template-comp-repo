@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lookup-example",
   "name": "Word lookup example",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAidesVersion": "0.8.1",
   "description": "Look up one term on the selected Mac.",
   "license": "MIT",
