@@ -95,3 +95,47 @@ Read the pinned schemas/v1/host.json
 and sdk/typescript/index.d.ts before choosing effects, callers and resources.
 The pinned publisher blocks host operations in the legacy production catalog.
 Use an isolated compatible test catalog until a supported distribution path is available.
+
+### Try a standard OAuth read
+
+[The optional demo](examples/oauth/component) has a single native View. Its
+**Read title** button sends an empty input to the host operation `items`.
+Only the projected `title` string reaches the View. Opening the page or
+switching languages makes no request. Delete `examples/oauth/` and
+`test/oauth.test.mjs` together if you only need the Writing Skill.
+
+Run these offline checks from the repository root after the setup above.
+The pinned tools supply the synthetic service profile and independent source
+record. Both stay outside the component ZIP.
+
+~~~sh
+demo=examples/oauth/component
+fixtures=.aides-tools/conformance/oauth
+node "$AIDES_COMPONENT_CLI" inspect "$demo"
+node "$AIDES_COMPONENT_CLI" validate "$demo"
+node "$AIDES_COMPONENT_CLI" locales "$demo"
+node "$AIDES_COMPONENT_CLI" test "$demo" examples/oauth/contracts.json
+node "$AIDES_COMPONENT_CLI" oauth "$fixtures/payload.json" "$demo" "$fixtures/source.json"
+node "$AIDES_COMPONENT_CLI" package "$demo" dist/oauth
+zip=dist/oauth/demo-1.0.0.zip
+node "$AIDES_COMPONENT_CLI" verify "$zip" "$zip.sha256"
+node "$AIDES_COMPONENT_CLI" oauth "$fixtures/payload.json" "$zip" "$fixtures/source.json"
+node --test test/oauth.test.mjs
+~~~
+
+Expect one `oauth.demo` match and ten contract cases. The offline command
+checks structure and source agreement only. For an end-to-end test, use the
+[isolated signed mirror](https://github.com/Aides-Project/components/blob/979c7e822a3f569750b74ede48faa4b0455fa79f/registry/README.md#exercise-the-oauth-mirror-offline)
+with the verified ZIP, a disposable workspace and a simulated provider.
+The demo has no live registration. A local import or fork cannot inherit a
+trusted installation's access.
+
+Aides 0.8.0 is the format minimum. Both ends also need compatible OAuth
+support. Stop if the service is unavailable. Never request a token by hand.
+Install from the isolated catalog, connect a test account, bind the
+`service` resource to `demo` in one Area and grant the read. Try the button
+before granting, after granting and after revocation. Only the middle
+attempt should return a title. Check English, Simplified Chinese and the
+English fallback. For a new service, follow the
+[OAuth profile review](https://github.com/Aides-Project/components/blob/979c7e822a3f569750b74ede48faa4b0455fa79f/specifications/oauth/v1/README.md)
+before adapting the connector.
