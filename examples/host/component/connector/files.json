@@ -1,27 +1,88 @@
 {
-  "resources": [{ "id": "source", "type": "directory" }],
+  "resources": [
+    {
+      "id": "source",
+      "type": "directory"
+    }
+  ],
   "operations": [
     {
       "id": "inspect",
-      "name": "Inspect selected file",
+      "name": "Read selected file metadata and digest",
       "input": {
         "type": "object",
         "properties": {
-          "reference": { "type": "string", "format": "reference", "maxLength": 128 }
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
         },
-        "required": ["reference"],
+        "required": [
+          "handle"
+        ],
         "additionalProperties": false
       },
       "output": {
         "type": "object",
-        "properties": { "size": { "type": "integer", "minimum": 0 } },
-        "required": ["size"],
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external",
+              "managed",
+              "staged"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle",
+          "name",
+          "size",
+          "mediaType",
+          "kind",
+          "digest"
+        ],
         "additionalProperties": false
       },
-      "effects": ["read"],
-      "resources": ["source"],
-      "availability": ["agent", "view"],
-      "execution": { "adapter": "host", "capability": "file", "action": "read", "version": 1 }
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1
+      }
     }
   ]
 }

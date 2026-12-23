@@ -17,10 +17,13 @@ test('The optional host v1 contract is scoped and packages without its fixtures'
     connector: 'files', operation: 'inspect', adapter: 'host', effects: ['read'],
     resources: ['directory'], availability: ['agent', 'view']
   }])
-  assert.match(readFileSync(join(dir, 'operations.d.ts'), 'utf8'), /"reference": string/)
+  const types = readFileSync(join(dir, 'operations.d.ts'), 'utf8')
+  assert.match(types, /"handle": string/)
+  assert.match(types, /"digest": string/)
+  assert.doesNotMatch(types, /"reference"|"transfer"/)
   assert.deepEqual(run(['validate']).files.sort(), ['component.json', 'connector/files.json'])
   const contracts = run(['test', 'component', 'contracts.json'])
-  assert.equal(contracts.cases, 8)
+  assert.equal(contracts.cases, 12)
   const pkg = run(['package'])
   const archive = join('dist', pkg.filename)
   assert.equal(run(['verify', archive, archive + '.sha256']).sha256, contracts.sha256)

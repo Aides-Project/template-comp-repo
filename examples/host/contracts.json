@@ -1,10 +1,14 @@
 [
-  {"connector":"files","operation":"inspect","caller":"view","input":{"reference":"synthetic"},"output":{"size":3},"expect":"accept"},
-  {"connector":"files","operation":"inspect","caller":"agent","input":{"reference":"synthetic"},"output":{"size":0},"expect":"accept"},
-  {"connector":"files","operation":"inspect","caller":"script","input":{"reference":"synthetic"},"expect":"deny"},
-  {"connector":"files","operation":"inspect","caller":"widget","input":{"reference":"synthetic"},"expect":"deny"},
-  {"connector":"files","operation":"inspect","caller":"automation","input":{"reference":"synthetic"},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"agent","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"output":{"handle":"0000000000000000000000000000000000000000000000000000000000000000","name":"demo.txt","size":3,"mediaType":"text/plain","kind":"external","digest":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"},"expect":"accept"},
+  {"connector":"files","operation":"inspect","caller":"view","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"output":{"handle":"0000000000000000000000000000000000000000000000000000000000000000","name":"demo.txt","size":3,"mediaType":"text/plain","kind":"external","digest":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"},"expect":"accept"},
+  {"connector":"files","operation":"inspect","caller":"script","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"widget","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"automation","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"expect":"deny"},
   {"connector":"files","operation":"inspect","caller":"view","input":{"path":"synthetic.txt"},"expect":"deny"},
-  {"connector":"files","operation":"inspect","caller":"agent","input":{"reference":"synthetic"},"output":{"size":-1},"expect":"deny"},
-  {"connector":"files","operation":"inspect","caller":"agent","input":{"reference":"synthetic"},"output":{"size":1,"text":"synthetic"},"expect":"deny"}
+  {"connector":"files","operation":"inspect","caller":"view","input":{"reference":"synthetic"},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"view","input":{"handle":"short"},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"view","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000","transfer":true},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"view","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"output":{"size":3},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"view","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"output":{"handle":"0000000000000000000000000000000000000000000000000000000000000000","name":"demo.txt","size":-1,"mediaType":"text/plain","kind":"external","digest":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"},"expect":"deny"},
+  {"connector":"files","operation":"inspect","caller":"view","input":{"handle":"0000000000000000000000000000000000000000000000000000000000000000"},"output":{"handle":"0000000000000000000000000000000000000000000000000000000000000000","name":"demo.txt","size":3,"mediaType":"text/plain","kind":"external","digest":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","text":"synthetic"},"expect":"deny"}
 ]

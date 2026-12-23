@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Match the optional file read example 1.0.1 to the host handle and metadata projection. Reject transfer requests.
+
 - Align the optional lookup example 1.0.1 with the device input and five-field response. Show the first system match and truncation status.
 
 - Add a removable Apple host v1 lookup View with English and Simplified Chinese, scoped contract cases and package rejection tests. Keep the original Skill archive unchanged.

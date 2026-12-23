@@ -87,9 +87,9 @@ Use a disposable debug AidesServer and the [isolated developer flow](https://git
 ### Try a host v1 operation
 
 The [standalone example](examples/host/component/connector/files.json) asks for
-read access to a selected directory. Its synthetic file reference and size
-demonstrate the contract in the host operation matrix in
-`.aides-tools/specifications/v1/README.md`.
+read access to a selected directory. The synthetic handle selects one
+file. An authorized read produces its handle, name, size, media type, kind
+and SHA-256 digest. It does not transfer file contents.
 These commands check the declarations offline. They leave the Writing Skill unchanged.
 
 ~~~sh
@@ -100,8 +100,11 @@ node "$AIDES_COMPONENT_CLI" verify dist/host/*.zip dist/host/*.sha256
 ~~~
 
 Expect one file.read operation in hostOperations, one directory resource and
-eight contract cases. Only agent and view can call the example. The cases
-reject other callers, arbitrary path fields and unexpected output. A valid
+twelve contract cases. Only a View or local Agent with access on the host
+can read the file. A real handle must come from a separately authorized
+list operation under the same caller, binding and device. This read-only
+example does not issue handles. The cases reject other callers, paths,
+transfer requests and unexpected output. A valid
 contract grants no access. Before using a real handler, match its exact input,
 output and profile on the target host. Exercise the live grants and receipts
 in isolation. Keep fixtures outside component/. Put your own declarations
