@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-const cli = process.env.AIDES_COMPONENT_CLI
+const cli = process.env.AIDES_COMPONENT_CLI ?? fileURLToPath(new URL('../.aides-tools/cli/index.mts', import.meta.url))
 const example = new URL('../examples/oauth/', import.meta.url)
 const read = path => JSON.parse(readFileSync(path))
 
@@ -34,7 +35,7 @@ test('The demo reads only on an explicit View action and shows just the title', 
   assert.deepEqual(result.fields, ['title'])
 })
 
-test('The standalone archive has a scoped service read and bilingual View', {skip: !cli}, t => {
+test('The standalone archive has a scoped service read and bilingual View', t => {
   const {run} = project(t)
   const info = run(['inspect'])
   assert.deepEqual(info.hostOperations, [{
@@ -57,11 +58,8 @@ test('The standalone archive has a scoped service read and bilingual View', {ski
   assert.equal(run(['verify', archive, archive + '.sha256']).sha256, contracts.sha256)
 })
 
-test('OAuth tooling matches the external registration and rejects a fork or wider access', {skip: !cli}, t => {
+test('OAuth tooling matches the external registration and rejects a fork or wider access', t => {
   const {dir, run} = project(t)
-  if (!run(['--help']).usage.some(line => line.startsWith('oauth '))) {
-    return t.skip('The pinned tools predate the OAuth contract check.')
-  }
   const fixtures = join(dirname(cli), '../conformance/oauth')
   const payload = join(fixtures, 'payload.json')
   const source = join(fixtures, 'source.json')
@@ -69,7 +67,8 @@ test('OAuth tooling matches the external registration and rejects a fork or wide
   for (const target of ['component', archive]) {
     assert.deepEqual(run(['oauth', payload, target, source]).matches, ['demo'])
   }
-  const fork = {...read(source), repositoryID: read(source).repositoryID + 1}
+  const fork = read(source)
+  fork.repositoryID += 1
   writeFileSync(join(dir, 'fork.json'), JSON.stringify(fork))
   assert.equal(run(['oauth', payload, archive, 'fork.json'], 1).field, 'source')
   const path = join(dir, 'component/connector/demo.json')
