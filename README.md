@@ -14,16 +14,39 @@ node .aides-tools/cli/index.mts inspect
 node .aides-tools/cli/index.mts locales
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts test
-node --test test/*.test.mjs
+node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
 node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
 For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/979c7e822a3f569750b74ede48faa4b0455fa79f/specifications/v1) for capabilities and package limits.
 
+### Prepare a new package
+
+Use a clean copy of the generated repository. Keep the workflow files and
+applicable license notices. Choose a stable short manifest ID. An official
+repository named `comp-my-example` uses `my-example`. The repository name
+alone never grants official status or access to user data.
+
+1. Replace `component/` with your runtime entries. To start from scratch,
+   run `node "$AIDES_COMPONENT_CLI" init draft my-example` in a fresh
+   directory. The draft includes a starter Skill. Replace it and update the
+   manifest before moving the runtime tree into place.
+2. Replace the Writing test, edit fixture, README and changelog. A removable
+   example consists of a folder under `examples/` and its test in `test/`.
+   The pairs are `host` / `host.test.mjs`, `oauth` / `oauth.test.mjs`,
+   `apple` / `apple.test.mjs` and `locales` / `localization.test.mjs`.
+   Keep `test/tools.mjs` while any test imports it.
+3. Add your own project tests. For each connector, put synthetic accept
+   and deny cases in `test/fixtures/contracts*.json`. Run
+   `node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json`
+   for each fixture, substituting the filename. Check the runtime files with
+   `validate` and review every operation and host requirement in `inspect`.
+   Only the contents of `component/` belong in the ZIP.
+
 ## Publish your own component
 
-Replace the sample and its tests. Protect the release tag and pin the two reusable workflows to one reviewed commit. After the manifest and changelog agree, run the checks above in a clean clone. With release approval, push the matching vX.Y.Z tag. The independent release workflow verifies the draft ZIP and checksum before publishing them on GitHub. Check both assets and the commit before sharing the repository URL.
+Protect the release tag and pin the two reusable workflows to one reviewed commit. After the manifest and changelog agree, run the checks above in a clean clone. With release approval, push the matching vX.Y.Z tag. The independent release workflow verifies the draft ZIP and checksum before publishing them on GitHub. Check both assets and the commit before sharing the repository URL.
 
 Production Aides only installs from its official signed catalog. Use local archives solely for isolated development. No Aides registry registration, signing credentials or storage accounts are needed. The official Aides catalog is reserved for verified organization repositories. A fork with the same manifest ID has its own installation, bindings and permissions.
 
@@ -93,8 +116,8 @@ in the installation’s `hostRequirements` and request an upgrade if any are
 missing or incompatible. Access still requires a separate grant.
 Read the pinned schemas/v1/host.json
 and sdk/typescript/index.d.ts before choosing effects, callers and resources.
-The pinned publisher blocks host operations in the legacy production catalog.
-Use an isolated compatible test catalog until a supported distribution path is available.
+Official packages with host operations require the current signed catalog.
+Preserve older compatible releases for clients that cannot use the new version.
 
 ### Try a standard OAuth read
 
@@ -139,3 +162,45 @@ attempt should return a title. Check English, Simplified Chinese and the
 English fallback. For a new service, follow the
 [OAuth profile review](https://github.com/Aides-Project/components/blob/979c7e822a3f569750b74ede48faa4b0455fa79f/specifications/oauth/v1/README.md)
 before adapting the connector.
+
+### Try an Apple service offline
+
+The [lookup example](examples/apple/component) has a single **Look up**
+button. A View passes one word or phrase of up to 64 characters. Only the
+definition appears in the result. The synthetic cases use the input and
+output of the pinned `apple.dictionary.lookup` conformance example. Check
+the actual adapter's field contract before using a live service.
+
+~~~sh
+demo=examples/apple/component
+node "$AIDES_COMPONENT_CLI" inspect "$demo"
+node "$AIDES_COMPONENT_CLI" validate "$demo"
+node "$AIDES_COMPONENT_CLI" locales "$demo"
+node "$AIDES_COMPONENT_CLI" test "$demo" examples/apple/contracts.json
+node "$AIDES_COMPONENT_CLI" package "$demo" dist/apple
+zip=dist/apple/lookup-example-1.0.0.zip
+node "$AIDES_COMPONENT_CLI" verify "$zip" "$zip.sha256"
+node --test test/apple.test.mjs
+~~~
+
+Expect `hostRequirements` of `{"apple":1}`, one View-only read, 13 cases
+and complete English and Simplified Chinese messages. The offline checks
+need no device grant. With a compatible debug server and runner, set
+`AIDES_DEBUG_SERVER` to the absolute executable path and run
+`node .aides-tools/cli/isolated.mts "$zip"` to check installation,
+negotiation and removal in a disposable workspace. This command never
+looks up a term or requests system access.
+
+Use `.aides-tools/specifications/v1/apple-routes.json` to choose a profile,
+operation ID, action and exact effects. Read the Apple service section in
+`.aides-tools/docs/development.md` before adapting the example.
+Set `minAidesVersion` to at least `0.8.1` for Apple services. Verify the
+client and server both support version 1 of `apple`. A specific Mac also
+needs the selected service, its own binding and any required system access.
+
+Test the live flow separately with synthetic data. Pick the source and
+target in the host. Try the View before granting, after granting, while the
+target is offline and after revocation. Changing the language or opening
+the page must leave the term unsent. A failed lookup must never send the
+term to a cloud service or try another device. Remove `examples/apple/`
+and `test/apple.test.mjs` together when unused.
