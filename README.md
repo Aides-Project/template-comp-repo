@@ -64,7 +64,7 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 The starter produces `dist/writing-1.0.0.zip`. Verify the
 [synthetic example](test/fixtures/edit.json) and test installation in an
 isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/1e0dbc31301348e69835eaa5a08df7d876e994f8/specifications/v1)
+See the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1)
 and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
 operations, OAuth and Apple services.
 

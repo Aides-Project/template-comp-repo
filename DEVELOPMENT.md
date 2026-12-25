@@ -36,7 +36,7 @@ and archive verification in a temporary directory.
 
 Start with the smallest entry. Native presentation 4 and host v1 operations require Aides 0.8.0 or later. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
 
 ### Try a host v1 operation
 
@@ -157,7 +157,7 @@ skip. Both SDK and fixtures come from the selected checkout. Keep workflow
 pins unchanged until the reviewed revision is publicly available.
 
 For an end-to-end test, use the
-[isolated signed mirror](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/registry/README.md#exercise-the-oauth-mirror-offline)
+[isolated signed mirror](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/registry/README.md#exercise-the-oauth-mirror-offline)
 with the verified ZIP, a disposable workspace and a simulated provider.
 The demo has no live registration. A local import or fork cannot inherit a
 trusted installation's access.
@@ -169,7 +169,7 @@ Install from the isolated catalog, connect a test account, bind the
 before granting, after granting and after revocation. Only the middle
 attempt should return a title. Check English, Simplified Chinese and the
 English fallback. For a new service, follow the
-[OAuth profile review](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/specifications/oauth/v1/README.md)
+[OAuth profile review](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/specifications/oauth/v1/README.md)
 before adapting the connector.
 
 ### Try an Apple service offline
