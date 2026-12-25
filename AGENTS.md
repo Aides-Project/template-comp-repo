@@ -18,6 +18,12 @@
 - Set AIDES_COMPONENT_CLI to the pinned absolute CLI path. Run the example checks and replace starter tests with project tests. Add synthetic positive and negative cases in test/fixtures/contracts.json. Run node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json and review inspect output. Test revocation and unsupported client, host and target capabilities in isolation. Stop on denial. Request an upgrade for unsupported versions, re-read on conflict and reconcile unknown writes by receipt before retrying. Never silently change the target or provider.
 - Keep the old installation available on a failed upgrade. Preserve the production catalog compatibility checks. Validate host packages in a compatible isolated test catalog before any authorized release.
 
+## External service boundaries
+
+- Follow [Choose how to connect](README.md#choose-how-to-connect). Verify the installed host supports the approved route and purpose. Keep provider registration and environment selection outside the package. Reserve provider IDs and domains even when older validators accept them. Do not adapt the standard demo for a device flow, dynamic registration, human or Agent service with a dedicated adapter, Picker or write.
+- Keep existing connections and their scopes intact on upgrade. Require explicit new bindings for another account, installation, purpose or provider. Check each action independently. Never turn a missing permission into a broader login, an automatic fallback or a request to paste credentials. Keep partial reads visible. Test denied access, revoked grants, late replies and uncertain writes.
+- Run the SDK and CLI from the same checkout. Keep the workflow pin and any candidate tool run separate. Check every skip, run the grant simulation with a reviewed SDK exposing `mockOAuthRead` and verify the signed test mirror. Report simulated checks separately from live account tests. Update both workflow pins only after the reviewed commit is publicly reachable.
+
 ## Optional OAuth View
 
 - Keep `examples/oauth/` separate from the starter. Remove it with `test/oauth.test.mjs` when unused. Read the pinned `specifications/oauth/v1/README.md` before adapting the demo. Run the README checks against the directory and ZIP using the same pinned tools. Review the registration independently.

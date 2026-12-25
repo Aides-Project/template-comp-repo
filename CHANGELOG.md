@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explain the choice between standard OAuth reads, dedicated host services, restricted credentials and device permissions. Test reserved routes, signed profile revisions and grant changes without changing the starter ZIP.
+
 - Match the optional file read example 1.0.1 to the host handle and metadata projection. Reject transfer requests.
 
 - Align the optional lookup example 1.0.1 with the device input and five-field response. Show the first system match and truncation status.

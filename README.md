@@ -122,6 +122,43 @@ and sdk/typescript/index.d.ts before choosing effects, callers and resources.
 Official packages with host operations require the current signed catalog.
 Preserve older compatible releases for clients that cannot use the new version.
 
+### Choose how to connect
+
+Start with the action, its caller and the resource it needs. If an action
+works offline, leave out the connection. For an external service, check the
+target host before adding a connector.
+
+| Need | Component author's next step |
+| --- | --- |
+| One fixed read from an explicit View button | Use the [standard OAuth demo](#try-a-standard-oauth-read) only for a compatible public desktop client with loopback PKCE, one read scope and fixed scalar results. A compatible host can accept a newly reviewed, separately signed profile. |
+| A reserved provider, device flow, dynamic registration, Picker, Agent access or writes | Use the dedicated host adapter if available. Its registration, approval scope and distribution environment belong to the host. A new adapter or static client change requires host review and a new build. |
+| An existing restricted token, internal connection or app password | Use only the supported native account flow for that service. Keep credentials, login codes and callbacks out of components, tests, logs and model input. |
+| A device service | Follow the [Apple example](#try-an-apple-service-offline). Check the chosen device, service availability, signed app eligibility and local system access separately. |
+
+Keep reserved IDs and provider domains out of standard profiles, including
+subdomains of the issuer and API. For example, neither `oauth.github` nor
+`oauth.githubapp` can provide GitHub access. An older validator may accept
+an unfamiliar name. It grants no authority. Never substitute generic HTTP,
+a user-supplied client ID or another provider for an unavailable adapter.
+
+Preserve existing bindings. A GitHub App connection requires its own user
+approval, installation and selected repositories. Keep authorized PR and
+comment operations available independently of Checks for a fine-grained
+PAT. Likewise, retain restricted Cloudflare tokens independently of OAuth.
+Keep Gmail and Drive human and Agent connections separate for each product.
+Never send manual mail reads to an Agent or reuse a Picker from another
+connection. Outlook and OneDrive also require independent grants.
+
+When a service is disabled or awaiting approval, explain its availability.
+For supported services, direct the user to **Settings → Accounts**. Bind the
+selected connection, purpose and resource to the installation and Area.
+Respect pause, revocation and a change of account. On a paired device,
+complete only the initiating session and leave credentials with the
+workspace host. Test missing permissions, an empty resource list, partial
+results, network loss and late responses. Check receipts before retrying a
+write with an unknown outcome. Report local disconnect and provider-side
+revocation separately.
+
 ### Try a standard OAuth read
 
 [The optional demo](examples/oauth/component) has a single native View. Its
@@ -136,7 +173,7 @@ record. Both stay outside the component ZIP.
 
 ~~~sh
 demo=examples/oauth/component
-fixtures=.aides-tools/conformance/oauth
+fixtures="$(dirname "$AIDES_COMPONENT_CLI")/../conformance/oauth"
 node "$AIDES_COMPONENT_CLI" inspect "$demo"
 node "$AIDES_COMPONENT_CLI" validate "$demo"
 node "$AIDES_COMPONENT_CLI" locales "$demo"
@@ -150,7 +187,22 @@ node --test test/oauth.test.mjs
 ~~~
 
 Expect one `oauth.demo` match and ten contract cases. The offline command
-checks structure and source agreement only. For an end-to-end test, use the
+checks structure and source agreement only. The [template tests](test/oauth.test.mjs)
+also sign the actual ZIP and five profile revisions with a temporary key.
+They verify the digest and reject an unknown key and a rollback.
+
+Use `OAuthServiceConnector` and `OAuthServiceOperation` from the checked-out
+`sdk/typescript/index.d.ts` for authoring. The test SDK checks caller
+eligibility offline. Newer revisions exporting `mockOAuthRead` from
+`sdk/testing/index.mts` also simulate an independent projection and a live
+grant check before dispatch and delivery. The current workflow pin predates
+this helper and explicitly skips that test. To exercise it against a
+reviewed tools checkout, set `AIDES_COMPONENT_CLI` to that checkout's absolute
+`cli/index.mts` and repeat the block above. Check the test results for a
+skip. Both SDK and fixtures come from the selected checkout. Keep workflow
+pins unchanged until the reviewed revision is publicly available.
+
+For an end-to-end test, use the
 [isolated signed mirror](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/registry/README.md#exercise-the-oauth-mirror-offline)
 with the verified ZIP, a disposable workspace and a simulated provider.
 The demo has no live registration. A local import or fork cannot inherit a
