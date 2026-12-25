@@ -13,7 +13,7 @@
 
 ## Repository and release checks
 
-- Follow the [creator checklist](CONTRIBUTING.md#creator-checklist). Keep the template's root CHANGELOG.md empty below Unreleased. New repositories start without any template release history. Replace the starter, example tests and sample instructions together.
+- Follow the [creator checklist](CONTRIBUTING.md#creator-checklist). In template-comp-repo itself keep the root CHANGELOG.md empty below Unreleased. New repositories start without any template release history. Replace the starter, example tests and sample instructions together.
 - For an official project check the public owner and repository numeric IDs, comp-<id> name and short manifest ID. Fill GitHub About → Description with a concise English sentence describing the actual action and object. Respect existing human wording. Run `node "$AIDES_COMPONENT_CLI" publication about Aides-Project/comp-<id>` with the real name to read it back. Report a blank value and the fix. Editing metadata needs separate authorization.
 - Keep all nine English README headings in order and the user steps separate from development. Add translated heading IDs and check fallback. Write user-visible changes in CHANGELOG.md, newest first, under the agreed categories. Keep one section per stable version. Include permission and upgrade steps. Keep both documents outside component/.
 - Follow the [CLI setup](CONTRIBUTING.md#create-and-verify-a-project-with-the-shared-cli). Run `publication check` during development and `publication check --version X.Y.Z` against the manifest before the protected tag. Keep all three workflow references pinned to the same publicly reachable, approved commit. Confirm branch and tag protection and push CI at the target commit.
@@ -28,7 +28,7 @@
 
 ## External service boundaries
 
-- Follow [Choose how to connect](DEVELOPMENT.md#choose-how-to-connect). Verify the installed host supports the approved route and purpose. Keep provider registration and environment selection outside the package. Reserve provider IDs and domains even when older validators accept them. Do not adapt the standard demo for a device flow, dynamic registration, human or Agent service with a dedicated adapter, Picker or write.
+- Follow “Choose how to connect” in the template’s DEVELOPMENT.md when adapting its optional examples. Verify the installed host supports the approved route and purpose. Keep provider registration and environment selection outside the package. Reserve provider IDs and domains even when older validators accept them. Do not adapt the standard demo for a device flow, dynamic registration, human or Agent service with a dedicated adapter, Picker or write.
 - Keep existing connections and their scopes intact on upgrade. Require explicit new bindings for another account, installation, purpose or provider. Check each action independently. Never turn a missing permission into a broader login, an automatic fallback or a request to paste credentials. Keep partial reads visible. Test denied access, revoked grants, late replies and uncertain writes.
 - Run the SDK and CLI from the same checkout. Keep the workflow pin and any candidate tool run separate. Check every skip, run the grant simulation with a reviewed SDK exposing `mockOAuthRead` and verify the signed test mirror. Report simulated checks separately from live account tests. Update both workflow pins only after the reviewed commit is publicly reachable.
 

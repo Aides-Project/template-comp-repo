@@ -18,7 +18,8 @@ Keep test accounts, generated archives and credentials out of Git.
    existing description even when the manifest uses different wording.
 3. Start with the [pinned checkout](README.md#development). Replace the
    Writing Skill, manifest, `test/writing.test.mjs`, `test/fixtures/edit.json`
-   and sample documentation together. Keep only the examples you need.
+   and sample documentation together. Remove the template-only
+   `test/creator.test.mjs`. Keep only the examples you need.
    Remove each unused folder under `examples/` with its matching test.
    The pairs are `host` / `host.test.mjs`, `oauth` / `oauth.test.mjs`,
    `apple` / `apple.test.mjs` and `locales` / `localization.test.mjs`.
@@ -51,7 +52,8 @@ cd ../comp-minute-notes
 node "$AIDES_COMPONENT_CLI" publication check
 ~~~
 
-When the actual repository exists, read back its public About and verify
+When the actual repository exists, use the GitHub CLI to read back its
+public About and verify
 the owner and repository numeric IDs against the intended repository.
 Substitute the real owner and repository below. Retain the values with the
 registration request. If Description is blank, fill it in GitHub and repeat
@@ -122,6 +124,8 @@ version=$(node -p "require('./component/component.json').version")
 node "$AIDES_COMPONENT_CLI" publication check --version "$version"
 ~~~
 
+Use **Actions → Checks → Run workflow** to repeat validation without
+publishing. Manual checks cannot replace the required push run.
 Protect `main` from force pushes and deletion. Protect `v*` tags against
 updates and deletion. Review bypass rights and confirm successful push CI
 on the exact main commit. Create the matching `vX.Y.Z` tag only after release

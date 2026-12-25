@@ -27,3 +27,15 @@ test('The starter still builds the original permission-free Skill archive', () =
   assert.equal(info.hostOperations, undefined)
   assert.equal(run('test').sha256, '11594ba753939733ad18886b40aa659e8b2a3d0ecfd8468c1dc9aba357aa1f73')
 })
+
+test('Copies of the template start with user instructions and no release history', () => {
+  const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
+  const readme = read('README.md')
+  assert.deepEqual([...readme.matchAll(/^## (.+)$/gm)].map(([, title]) => title), [
+    'Overview', 'Features', 'Getting started', 'Examples', 'Requirements',
+    'Permissions', 'Development', 'Contributing', 'License'
+  ])
+  assert.ok(readme.includes(sample.input) && readme.includes(sample.example))
+  assert.equal(read('CHANGELOG.md').trim(), '# Changelog\n\n## Unreleased')
+  assert.notEqual(process.env.GITHUB_REF_TYPE, 'tag', 'Replace the Writing starter and tests before tagging.')
+})

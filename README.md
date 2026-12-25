@@ -41,9 +41,9 @@ receives the text you send. Use synthetic text when testing.
 Create a repository with **Use this template**. Clone it and follow the
 [creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
 for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set **About → Description** to one
-English sentence describing the action and its object. Read it back from
-GitHub and keep any accurate human-written description.
+`minute-notes` uses `comp-minute-notes` as the repository name. Set
+**About → Description** to one English sentence describing the action and its
+object. Read it back from GitHub and keep any accurate human-written description.
 
 Use Node.js 24.12 or later. Check out the exact revision used by both
 workflows. Run these commands from the repository root.
