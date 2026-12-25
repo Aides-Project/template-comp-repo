@@ -45,8 +45,8 @@ for review. Choose one stable ID. An official project with ID
 **About → Description** to one English sentence describing the action and its
 object. Read it back from GitHub and keep any accurate human-written description.
 
-Use Node.js 24.12 or later. Check out the exact revision used by both
-workflows. Run these commands from the repository root.
+Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
+Component release showcase. Run these commands from the repository root.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools

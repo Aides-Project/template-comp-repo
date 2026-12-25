@@ -31,6 +31,10 @@ test('A clean CLI project requires its own version notes and builds a verified Z
     const path = '.github/workflows/' + name + '.yml'
     assert.equal(read(path), readFileSync(join(template, path), 'utf8'))
   }
+  const caller = '.github/workflows/showcase.yml'
+  const original = readFileSync(join(template, caller), 'utf8')
+  // The minute-notes schedule should differ only in the calculated minute.
+  assert.equal(read(caller), original.replace(/cron: '\d+ /, "cron: '16 "))
   const {manifest} = run(root, ['inspect'])
   assert.equal(manifest.id, id)
   assert.equal(manifest.description, summary)

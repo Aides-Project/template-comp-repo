@@ -35,13 +35,17 @@ Keep test accounts, generated archives and credentials out of Git.
    with an empty `## Unreleased`. Add only your own changes. Keep docs and
    all tests outside `component/`. Inspect and verify the final ZIP, install
    it in a disposable debug workspace, then check bindings and removal.
+6. Verify that the same reviewed public tools commit supplies the shared
+   workflows in `check.yml`, `release.yml` and `showcase.yml`. For official
+   projects follow the [showcase checklist](#verify-official-release-records).
+   Independent projects leave the official job disabled by its owner guard.
 
 ### Create and verify a project with the shared CLI
 
 Use a reviewed checkout that lists `create` and `publication` in
 `node "$AIDES_COMPONENT_CLI" --help`. If your pin predates these commands,
 keep its package checks and use a separate reviewed tools checkout for the
-new commands until all three workflow references move together.
+new commands until all four workflow references move together.
 
 From a clean template checkout, this alternative creates a local directory.
 Choose an unused path. Review the generated files using the checklist above.
@@ -134,7 +138,7 @@ approval. Never move a tag to refresh documentation.
 - **Official repositories** run read-only tag validation. Discovery proposes
   candidates for review. A candidate, pending registration or tag cannot enable
   installation. After central approval and public verification of the signed
-  catalog, the central publisher can create a GitHub Release for display
+  catalog, the central workflow can create a GitHub Release for display
   and subscriptions. The existing tag supplies its commit and version notes.
   Upload no ZIP or checksum. Check the registry digest, marketplace entry,
   changelog and Release link independently. A display failure can be retried
@@ -143,3 +147,43 @@ approval. Never move a tag to refresh documentation.
   approval it verifies the draft ZIP and checksum before publication. Check
   both assets and the source commit. Production Aides installs exclusively from
   the official signed catalog. Use local archives only for isolated development.
+
+## Verify official release records
+
+The **Component release showcase** workflow runs on protected `main` in
+public, non-fork `Aides-Project/comp-<id>` repositories. The template itself
+is excluded. Restrict the `component-showcase` environment to protected
+`main`. The only job calls the reviewed central workflow with a short-lived
+repository token. Give it no signing keys, publisher credentials or component
+scripts. Keep pull requests and tag pushes out of this workflow.
+
+The shared CLI sets the UTC minute for each ID. When copying the template
+on GitHub, run this command and replace only the first field of the cron
+expression in `.github/workflows/showcase.yml` with its output.
+
+~~~sh
+node -p "Buffer.from(require('./component/component.json').id).reduce((h,b) => (Math.imul(h,31)+b) >>> 0,0) % 60"
+~~~
+
+The job is scheduled to check eligible versions every twelve hours.
+GitHub [disables scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+after 60 days of inactivity in a public repository. Check the workflow
+status and re-enable it in Actions when resuming maintenance.
+
+A registration alone cannot create a record. The central workflow verifies
+the repository identity, published signed catalog evidence, package digest
+and existing protected tag. It reads version notes from that commit.
+When registration changes, review the central workflow revision and update
+all four references together.
+
+1. For a retry, select **Actions → Component release showcase → Run workflow**
+   on `main`. Leave **apply** unchecked for a preview. Enter one stable
+   **version** such as `1.2.0` without the leading `v`, or leave it blank
+   to reconcile all verified versions.
+2. Check the `showcase-report.json` artifact. Investigate missing evidence or
+   conflicts. Preserve hand-written records and drafts. Never create a tag
+   or Release manually to fix a failed check.
+3. With authorization, repeat the same selection with **apply** checked.
+   A run can change up to 100 records. Preview again to confirm no remaining
+   changes. Verify Latest, the tag commit, empty asset list and marketplace
+   history. A failed reconciliation can be retried independently of signing.
