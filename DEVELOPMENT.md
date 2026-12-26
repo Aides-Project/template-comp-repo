@@ -219,3 +219,90 @@ target is offline and after revocation. Changing the language or opening
 the page must leave the term unsent. A failed lookup must never send the
 term to a cloud service or try another device. Remove `examples/apple/`
 and `test/apple.test.mjs` together when unused.
+
+### Try native chat cards
+
+The [reading list](examples/chat/component) is a separate package with an
+English and Simplified Chinese UI. It works with a local dataset and needs no
+service account. The [Widget](examples/chat/component/widgets/count.json)
+shows a book count. The [View](examples/chat/component/views/reading.json)
+shows titles and reading status. The Agent can read each result under its
+own grants. Only the View can submit a change for review.
+
+Use a reviewed tools checkout whose CLI lists `--chat-entry` in `--help`.
+Point `AIDES_COMPONENT_CLI` at its absolute `cli/index.mts` path for these
+checks. The original tools pin rejects the new field. Its test run verifies
+that rejection and skips the new declaration checks. Run both revisions
+separately while updating the template. Only update the four workflow
+references together once a reviewed public commit supports this format.
+
+~~~sh
+demo=examples/chat/component
+node "$AIDES_COMPONENT_CLI" inspect "$demo"
+node "$AIDES_COMPONENT_CLI" validate "$demo"
+node "$AIDES_COMPONENT_CLI" locales "$demo"
+node "$AIDES_COMPONENT_CLI" test "$demo" examples/chat/contracts.json
+node "$AIDES_COMPONENT_CLI" package "$demo" dist/chat
+zip=dist/chat/reading-example-1.0.0.zip
+node "$AIDES_COMPONENT_CLI" verify "$zip" "$zip.sha256"
+node --test test/chat.test.mjs
+~~~
+
+Expect two chat pages, `hostRequirements` of `{"chatSummary":1}`, 16 synthetic
+contract cases and no missing translations. The test creates a fresh project
+with another ID, checks the original Skill and an optional neutral entry,
+then packages the reading list in its place. The test also rejects invalid
+fields, authorship of a write by the Agent, a Widget action and an automatic
+trigger. Fixture acceptance checks input shapes and callers only.
+
+Set `AIDES_DEBUG_SERVER` to an absolute path to a compatible debug server
+with the matching runner beside it. These separate disposable workspaces
+exercise installation, binding, an empty dataset read and removal.
+
+~~~sh
+tools=$(dirname "$AIDES_COMPONENT_CLI")
+node "$tools/isolated.mts" "$zip" examples/chat/read-view.json
+node "$tools/isolated.mts" "$zip" examples/chat/read-widget.json
+~~~
+
+Check the actual chat flow separately with a compatible debug client and
+server. Both need the version 1 `chatSummary` capability and Aides 0.8.3
+or later. Keep the current signed package on older hosts.
+
+1. Install the verified example in a disposable debug workspace. Add it to
+   an Area, create a reading list dataset and bind `books` to it. Grant
+   `count`, `list` and `save` individually. Bind the View and Widget to the
+   same connector. Add a synthetic book in the View.
+2. Authorize a read in a Chat in that Area. Ask “How many books are on my
+   reading list?” or “我的书单里有几本书？”. Check that the count card shows
+   only `total`. Opening the View requires its own valid binding.
+3. Ask “Show my reading list with reading status” or “列出我的书单和阅读状态。”
+   Check the list against the actual read. Select one unfinished book and
+   reject completion. Its status must remain unchanged. Repeat the read,
+   review the same title and confirm. Verify the receipt and the saved
+   status in the View. A second click must never change another row.
+4. Change a title on a paired device before confirming. Expect a conflict.
+   Revoke the grant or disable the Area and reopen Chat. Check that the
+   protected fields and actions disappear. Changing languages or replaying
+   history must never run the query again. Also test no books, missing View
+   access and a client that can show only safe text.
+
+#### Adapt the declaration
+
+Use `node "$AIDES_COMPONENT_CLI" add component view welcome --chat-entry`
+on a fresh starter for a navigation-only entry. A plain View needs no chat
+declaration. For a result, keep the declaration on an existing View or
+Widget and project only approved scalar fields from the operation output.
+This example derives `items.title` and `items.status` from the storage list's
+collection schema. Row IDs, versions and dataset revision stay outside the
+card fields. Keep labels, empty states and translations on the page.
+
+A summary can refer to an existing action on the same View. The example's
+`edit` action preserves the selected title and changes `open` to `done`.
+The host must recheck the binding, record and dataset revision and verify
+the commit. Keep other edits in the full View. For an uncertain outcome,
+check the receipt before trying again. Widget and temporary summaries
+cannot submit actions. Use `temporary` only for a permitted short-lived
+result on the original device. Never copy restricted results into a canvas,
+fallback text or a new turn. Read **Chat summaries** in the reviewed
+`specifications/v1/README.md` before extending the example.

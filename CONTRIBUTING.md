@@ -22,7 +22,11 @@ Keep test accounts, generated archives and credentials out of Git.
    `test/creator.test.mjs`. Keep only the examples you need.
    Remove each unused folder under `examples/` with its matching test.
    The pairs are `host` / `host.test.mjs`, `oauth` / `oauth.test.mjs`,
-   `apple` / `apple.test.mjs` and `locales` / `localization.test.mjs`.
+   `apple` / `apple.test.mjs`, `chat` / `chat.test.mjs` and
+   `locales` / `localization.test.mjs`. The CLI creator omits those examples.
+   When adapting the reading list, copy only its runtime files, keep your
+   own manifest ID, and move the contract cases to `test/fixtures/contracts.json`.
+   Replace the generated Skill test with checks for your pages and callers.
    Keep `test/tools.mjs` while any test imports it. Update links in
    `DEVELOPMENT.md` or remove unused instructions.
 4. For a scratch runtime run `node "$AIDES_COMPONENT_CLI" init draft my-example`

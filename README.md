@@ -66,7 +66,9 @@ The starter produces `dist/writing-1.0.0.zip`. Verify the
 isolated workspace. Only files under `component/` enter the ZIP.
 See the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1)
 and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services.
+operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
+uses a separate package to demonstrate a read-only count and a change that
+requires review. It needs chat-aware tools and a compatible debug host.
 
 ## Contributing
 
