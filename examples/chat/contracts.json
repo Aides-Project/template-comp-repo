@@ -1,0 +1,18 @@
+[
+  {"connector":"books","operation":"count","caller":"agent","input":{},"output":{"total":1},"expect":"accept"},
+  {"connector":"books","operation":"count","caller":"widget","input":{},"output":{"total":0},"expect":"accept"},
+  {"connector":"books","operation":"count","caller":"widget","input":{},"output":{"total":-1},"expect":"deny"},
+  {"connector":"books","operation":"count","caller":"agent","input":{"groupBy":"title"},"expect":"deny"},
+  {"connector":"books","operation":"list","caller":"agent","input":{"limit":20},"output":{"revision":0,"items":[]},"expect":"accept"},
+  {"connector":"books","operation":"list","caller":"view","input":{"limit":20},"output":{"revision":1,"items":[{"id":"A","title":"Synthetic atlas","status":"open","version":1}]},"expect":"accept"},
+  {"connector":"books","operation":"list","caller":"widget","input":{},"expect":"deny"},
+  {"connector":"books","operation":"list","caller":"agent","input":{"limit":21},"expect":"deny"},
+  {"connector":"books","operation":"list","caller":"agent","input":{"dataset":"other"},"expect":"deny"},
+  {"connector":"books","operation":"save","caller":"view","input":{"revision":0,"records":[{"id":"A","title":"Synthetic atlas","status":"open"}]},"expect":"accept"},
+  {"connector":"books","operation":"save","caller":"view","input":{"revision":1,"records":[{"id":"A","title":"Synthetic atlas","status":"done","version":1}]},"expect":"accept"},
+  {"connector":"books","operation":"save","caller":"agent","input":{"revision":1,"records":[{"id":"A","title":"Synthetic atlas","status":"done","version":1}]},"expect":"deny"},
+  {"connector":"books","operation":"save","caller":"widget","input":{"revision":1,"records":[{"id":"A","title":"Synthetic atlas","status":"done","version":1}]},"expect":"deny"},
+  {"connector":"books","operation":"save","caller":"view","input":{"records":[{"id":"A","title":"Synthetic atlas","status":"done","version":1}]},"expect":"deny"},
+  {"connector":"books","operation":"save","caller":"view","input":{"revision":1,"records":[{"id":"A","title":"Synthetic atlas","status":"done","version":1,"override":true}]},"expect":"deny"},
+  {"connector":"books","operation":"save","caller":"view","input":{"revision":1,"records":[{"id":"A","title":"Synthetic atlas","status":"archived","version":1}]},"expect":"deny"}
+]

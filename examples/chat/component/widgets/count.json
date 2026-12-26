@@ -1,0 +1,23 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.count.title",
+  "emptyState": "@l10n:books.empty",
+  "errorState": "@l10n:books.error",
+  "size": "small",
+  "target": "reading",
+  "chat": [{
+    "mode": "summary",
+    "connector": "books",
+    "operation": "count",
+    "layout": "text",
+    "fields": ["total"]
+  }],
+  "dataSources": [{"id": "stats", "operation": "count"}],
+  "layout": [{
+    "type": "stat",
+    "source": "stats",
+    "title": "@l10n:field.total",
+    "fields": ["total"],
+    "columns": {"total": {"label": "@l10n:field.total", "format": "decimal", "scale": 0}}
+  }]
+}

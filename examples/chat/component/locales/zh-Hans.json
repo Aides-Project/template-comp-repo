@@ -1,0 +1,13 @@
+{
+  "view.reading.title": "阅读清单",
+  "widget.count.title": "图书数量",
+  "field.title": "书名",
+  "field.status": "阅读状态",
+  "field.total": "清单中的图书总数",
+  "action.add": "添加图书",
+  "action.save": "保存更改",
+  "status.open": "待阅读",
+  "status.done": "已读完",
+  "books.empty": "暂无图书。请在阅读清单中添加图书。",
+  "books.error": "无法读取清单。请检查此数据集的访问权限。"
+}

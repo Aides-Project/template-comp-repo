@@ -1,0 +1,72 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.reading.title",
+  "emptyState": "@l10n:books.empty",
+  "errorState": "@l10n:books.error",
+  "chat": [{
+    "mode": "summary",
+    "connector": "books",
+    "operation": "list",
+    "layout": "list",
+    "fields": ["items.title", "items.status"],
+    "action": "edit"
+  }],
+  "dataSources": [{"id": "rows", "operation": "list", "input": {"limit": 20}}],
+  "actions": [
+    {
+      "id": "add",
+      "name": "@l10n:action.add",
+      "operation": "save",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [{"id": "$new.id", "title": "$state.new-title", "status": "open"}]
+      }
+    },
+    {
+      "id": "edit",
+      "name": "@l10n:action.save",
+      "operation": "save",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [{
+          "id": "$row.id",
+          "version": "$row.version",
+          "title": "$state.edit-title",
+          "status": "$state.edit-status"
+        }]
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "sheet",
+      "title": "@l10n:action.add",
+      "children": [
+        {"type": "input", "id": "new-title", "title": "@l10n:field.title", "required": true},
+        {"type": "button", "title": "@l10n:action.add", "action": "add"}
+      ]
+    },
+    {
+      "type": "table",
+      "source": "rows",
+      "fields": ["title", "status"],
+      "columns": {
+        "title": {"label": "@l10n:field.title"},
+        "status": {"label": "@l10n:field.status"}
+      },
+      "children": [
+        {"type": "input", "id": "edit-title", "initialField": "title", "title": "@l10n:field.title", "required": true},
+        {
+          "type": "segmented",
+          "id": "edit-status",
+          "initialField": "status",
+          "title": "@l10n:field.status",
+          "options": ["open", "done"],
+          "optionLabels": ["@l10n:status.open", "@l10n:status.done"],
+          "required": true
+        },
+        {"type": "button", "title": "@l10n:action.save", "action": "edit"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "datasets": [{
+    "id": "shelf",
+    "name": "Reading list",
+    "version": 1,
+    "collections": [{
+      "id": "books",
+      "unique": ["id"],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 80},
+          "title": {"type": "string", "minLength": 1, "maxLength": 120},
+          "status": {"type": "string", "enum": ["open", "done"]}
+        },
+        "required": ["id", "title", "status"],
+        "additionalProperties": false
+      }
+    }]
+  }],
+  "operations": [
+    {
+      "id": "count",
+      "name": "Count books on the reading list",
+      "keywords": ["book count", "图书数量"],
+      "examples": ["How many books are on my reading list?", "我的书单里有几本书？"],
+      "input": {"type": "object", "properties": {}, "additionalProperties": false},
+      "output": {
+        "type": "object",
+        "properties": {"total": {"type": "integer", "minimum": 0}},
+        "required": ["total"]
+      },
+      "effects": ["read"],
+      "availability": ["widget", "agent"],
+      "execution": {"adapter": "storage", "action": "summary", "slot": "shelf", "collection": "books", "field": "status"}
+    },
+    {
+      "id": "list",
+      "name": "List books and reading status",
+      "keywords": ["reading list", "书单"],
+      "examples": ["Show my reading list with reading status.", "列出我的书单和阅读状态。"],
+      "description": "Read titles and status from the current list. Never infer completion from a request or retry a write.",
+      "input": {
+        "type": "object",
+        "properties": {"limit": {"type": "integer", "minimum": 1, "maximum": 20}},
+        "additionalProperties": false
+      },
+      "output": {"type": "object"},
+      "effects": ["read"],
+      "availability": ["view", "agent"],
+      "execution": {"adapter": "storage", "action": "list", "slot": "shelf", "collection": "books"}
+    },
+    {
+      "id": "save",
+      "name": "Save one book",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {"type": "integer", "minimum": 0},
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 80},
+                "title": {"type": "string", "minLength": 1, "maxLength": 120},
+                "status": {"type": "string", "enum": ["open", "done"]},
+                "version": {"type": "integer", "minimum": 0}
+              },
+              "required": ["id", "title", "status"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["revision", "records"],
+        "additionalProperties": false
+      },
+      "output": {"type": "object"},
+      "effects": ["create", "update"],
+      "availability": ["view"],
+      "execution": {"adapter": "storage", "action": "commit", "slot": "shelf", "collection": "books"},
+      "verification": {"changed": "changed", "revision": "revision"}
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "view.reading.title": "Reading list",
+  "widget.count.title": "Book count",
+  "field.title": "Book title",
+  "field.status": "Reading status",
+  "field.total": "Books on the list",
+  "action.add": "Add book",
+  "action.save": "Save changes",
+  "status.open": "To read",
+  "status.done": "Finished",
+  "books.empty": "No books yet. Add a book in Reading list.",
+  "books.error": "Cannot read the list. Check access to this dataset."
+}
