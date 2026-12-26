@@ -1,0 +1,26 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.panel.name",
+  "accessibility": "@l10n:panel.accessibility",
+  "emptyState": "@l10n:panel.empty",
+  "errorState": "@l10n:panel.error",
+  "dataSources": [],
+  "actions": [
+    {"id": "items", "name": "@l10n:action.items", "operation": "items", "input": {"limit": 10}},
+    {"id": "rename", "name": "@l10n:action.rename", "operation": "rename", "input": {"id": "$state.item", "title": "$state.title"}}
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.demo.name"},
+    {"type": "text", "text": "@l10n:panel.instructions"},
+    {"type": "button", "title": "@l10n:action.items", "action": "items"},
+    {"type": "result", "action": "items", "itemsKey": "items", "fields": ["id", "title"],
+      "columns": {"id": {"label": "@l10n:field.id"}, "title": {"label": "@l10n:field.title"}}},
+    {"type": "sheet", "title": "@l10n:action.rename", "children": [
+      {"type": "input", "id": "item", "title": "@l10n:field.id", "required": true},
+      {"type": "input", "id": "title", "title": "@l10n:field.newTitle", "required": true},
+      {"type": "button", "title": "@l10n:action.rename", "action": "rename"}
+    ]},
+    {"type": "result", "action": "rename", "fields": ["id", "title"],
+      "columns": {"id": {"label": "@l10n:field.id"}, "title": {"label": "@l10n:field.title"}}}
+  ]
+}

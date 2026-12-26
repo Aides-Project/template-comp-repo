@@ -1,0 +1,15 @@
+{
+  "component.name": "Library status",
+  "component.description": "Check a test inventory and validate a separate search contract.",
+  "connector.readwise.name": "Highlight inventory",
+  "connector.readwiseagent.name": "Highlight search via MCP",
+  "view.inventory.name": "Sync status",
+  "inventory.accessibility": "Check the count and time of the last completed highlight sync.",
+  "inventory.instructions": "Checking status leaves the inventory unchanged. “empty” means no completed sync. A “stale” count may be out of date.",
+  "inventory.empty": "No completed sync yet.",
+  "inventory.error": "Check your inventory connection and status permission.",
+  "action.status": "Check last sync",
+  "field.status": "Status",
+  "field.count": "Highlights",
+  "field.asOf": "Last completed"
+}

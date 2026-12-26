@@ -1,0 +1,42 @@
+{
+  "connections": [{"id": "readwise", "origin": "https://readwise.io"}],
+  "resources": [{"id": "library", "type": "resource"}],
+  "operations": [
+    {
+      "id": "refresh",
+      "name": "Refresh highlight inventory",
+      "connection": "readwise",
+      "resources": ["library"],
+      "effects": ["read", "outbound"],
+      "availability": ["automation"],
+      "execution": {"adapter": "host", "version": 1, "capability": "sync", "action": "refresh", "profile": {"id": "readwise"}},
+      "input": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
+      "output": {
+        "type": "object",
+        "properties": {"count": {"type": "integer", "minimum": 0}},
+        "required": ["count"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "syncstatus",
+      "name": "Check last sync",
+      "connection": "readwise",
+      "resources": ["library"],
+      "effects": ["read", "outbound"],
+      "availability": ["view"],
+      "execution": {"adapter": "host", "version": 1, "capability": "service", "action": "read", "profile": {"id": "readwise"}},
+      "input": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string", "enum": ["empty", "ok", "stale"]},
+          "count": {"type": "integer", "minimum": 0},
+          "asOf": {"type": "string"}
+        },
+        "required": ["status"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
