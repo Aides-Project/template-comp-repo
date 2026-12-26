@@ -36,7 +36,7 @@ and archive verification in a temporary directory.
 
 Start with the smallest entry. Native presentation 4 and host v1 operations require Aides 0.8.0 or later. Keep dataset versions separate. Consult the caller matrix in the pinned specification. Declare every script read and proposed mutation. Test missing grants, changed records, offline service and revoked access before testing a successful action. Compare both languages and empty, denied and error states. Use the inspected ZIP and checksum in a temporary debug workspace before requesting review.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/62a415fbe88026cf3556d43ffaf778fe7aac7020/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
 
 ### Try a host v1 operation
 
@@ -121,8 +121,9 @@ Use the [bilingual guide](examples/groups/README.md) and
 Asana Views. The example is for offline authoring. One source has no
 account and the other requires a reviewed account and a selected project.
 Both operations use a dedicated host adapter and display results in their
-own View. The older workflow pin can parse these operations while missing
-their protocol requirements. Follow the guide before building this example.
+own View. Use the pinned CLI to inspect the example before building it.
+Check for `service: 1`, `ecosystemServices: 2` and `serviceGroups: 1`.
+Stop if any requirement is missing.
 
 ### Try a standard OAuth read
 
@@ -158,17 +159,13 @@ They verify the digest and reject an unknown key and a rollback.
 
 Use `OAuthServiceConnector` and `OAuthServiceOperation` from the checked-out
 `sdk/typescript/index.d.ts` for authoring. The test SDK checks caller
-eligibility offline. Newer revisions exporting `mockOAuthRead` from
-`sdk/testing/index.mts` also simulate an independent projection and a live
-grant check before dispatch and delivery. Earlier tools without
-this helper explicitly skip that test. To exercise it against a
-reviewed tools checkout, set `AIDES_COMPONENT_CLI` to that checkout's absolute
-`cli/index.mts` and repeat the block above. Check the test results for a
-skip. Both SDK and fixtures come from the selected checkout. Keep workflow
-pins unchanged until the reviewed revision is publicly available.
+eligibility offline. The pinned SDK exports `mockOAuthRead` from
+`sdk/testing/index.mts` to simulate an independent projection and check
+the grant before dispatch and delivery. If the simulation skips, check
+that `AIDES_COMPONENT_CLI` points to the pinned checkout and rerun the tests.
 
 For an end-to-end test, use the
-[isolated signed mirror](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/registry/README.md#exercise-the-oauth-mirror-offline)
+[isolated signed mirror](https://github.com/Aides-Project/components/blob/62a415fbe88026cf3556d43ffaf778fe7aac7020/registry/README.md#exercise-the-oauth-mirror-offline)
 with the verified ZIP, a disposable workspace and a simulated provider.
 The demo has no live registration. A local import or fork cannot inherit a
 trusted installation's access.
@@ -180,18 +177,14 @@ Install from the isolated catalog, connect a test account, bind the
 before granting, after granting and after revocation. Only the middle
 attempt should return a title. Check English, Simplified Chinese and the
 English fallback. For a new service, follow the
-[OAuth profile review](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/oauth/v1/README.md)
+[OAuth profile review](https://github.com/Aides-Project/components/blob/62a415fbe88026cf3556d43ffaf778fe7aac7020/specifications/oauth/v1/README.md)
 before adapting the connector.
 
 ### Try reviewed service operations
 
-These optional examples need a reviewed tools checkout containing
-`conformance/oauth/v2/payload.json` and `cli/lib/ecosystem.mts`. For local
-checks only, set `AIDES_COMPONENT_CLI` to its absolute `cli/index.mts` path.
-Use its SDK, schemas and fixtures together. Older tools skip the new
-integration checks. A skip means the examples still need testing. Keep
-all workflow pins unchanged until the reviewed tools are public and
-the checks pass against that exact revision.
+Follow the [README setup](README.md#development). The pinned checkout
+supplies `conformance/oauth/v2/payload.json`, `cli/lib/ecosystem.mts`,
+the SDK and the schemas. Expect no skipped integration checks.
 
 Both examples use schema 1, host execution 1 and presentation 4. Set
 `minAidesVersion` to at least `0.8.3`. The client and server must negotiate
