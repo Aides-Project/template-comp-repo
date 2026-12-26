@@ -1,0 +1,22 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.sections.name",
+  "accessibility": "@l10n:sections.accessibility",
+  "emptyState": "@l10n:sections.empty",
+  "errorState": "@l10n:sections.error",
+  "state": {"resource": ""},
+  "dataSources": [],
+  "actions": [
+    {"id": "sections", "name": "@l10n:action.sections", "operation": "sections", "input": {"resource": "$state.resource"}}
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.asana.name"},
+    {"type": "text", "text": "@l10n:sections.guide"},
+    {"type": "text", "text": "@l10n:connector.asana.resourceHint"},
+    {"type": "input", "id": "resource", "required": true, "title": "@l10n:sections.resource"},
+    {"type": "button", "title": "@l10n:action.sections", "action": "sections"},
+    {"type": "result", "action": "sections", "itemsKey": "items", "fields": ["title"], "columns": {
+      "title": {"label": "@l10n:sections.title"}
+    }}
+  ]
+}
