@@ -1,0 +1,15 @@
+{
+  "component.name": "Item review",
+  "component.description": "Review one page of test items and request a title change.",
+  "connector.demo.name": "Demo account",
+  "view.panel.name": "Review items",
+  "panel.accessibility": "Read the first ten test items and review a rename by ID.",
+  "panel.instructions": "Use the ID of a listed test item. Confirm the account, ID and new title in the review. Read again to check the result.",
+  "panel.empty": "No test items to show.",
+  "panel.error": "Check the account and operation grant. If the outcome is unclear, check the receipt before retrying.",
+  "action.items": "Read first 10 items",
+  "action.rename": "Review title change",
+  "field.id": "Item ID",
+  "field.title": "Title",
+  "field.newTitle": "New title"
+}

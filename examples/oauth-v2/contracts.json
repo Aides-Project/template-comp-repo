@@ -1,0 +1,21 @@
+[
+  {"connector":"demo","operation":"items","caller":"view","input":{"limit":10},"output":{"items":[{"id":"r1","title":"Draft"},{"id":"r2"}],"next":"p2"},"expect":"accept"},
+  {"connector":"demo","operation":"items","caller":"view","input":{"cursor":"p2","limit":50},"output":{"items":[]},"expect":"accept"},
+  {"connector":"demo","operation":"items","caller":"view","input":{"limit":51},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"view","input":{"limit":0},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"view","input":{"url":"https://other.example.com"},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"view","input":{},"output":{"items":[{"title":"Missing ID"}]},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"view","input":{},"output":{"items":[{"id":"r1","note":"hidden"}]},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"agent","input":{},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"widget","input":{},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"automation","input":{},"expect":"deny"},
+  {"connector":"demo","operation":"items","caller":"script","input":{},"expect":"deny"},
+  {"connector":"demo","operation":"rename","caller":"view","input":{"id":"r1","title":"Edited"},"output":{"id":"r1","title":"Edited"},"expect":"accept"},
+  {"connector":"demo","operation":"rename","caller":"view","input":{"id":"r1"},"expect":"deny"},
+  {"connector":"demo","operation":"rename","caller":"view","input":{"id":"r1","title":"Edited","scope":"other"},"expect":"deny"},
+  {"connector":"demo","operation":"rename","caller":"view","input":{"id":"r1","title":"Edited"},"output":{"title":"Edited"},"expect":"deny"},
+  {"connector":"demo","operation":"rename","caller":"agent","input":{"id":"r1","title":"Edited"},"expect":"deny"},
+  {"connector":"demo","operation":"rename","caller":"widget","input":{"id":"r1","title":"Edited"},"expect":"deny"},
+  {"connector":"demo","operation":"rename","caller":"automation","input":{"id":"r1","title":"Edited"},"expect":"deny"},
+  {"connector":"demo","operation":"rename","caller":"script","input":{"id":"r1","title":"Edited"},"expect":"deny"}
+]

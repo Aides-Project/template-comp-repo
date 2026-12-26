@@ -1,0 +1,15 @@
+{
+  "component.name": "条目核对",
+  "component.description": "查看一页测试条目并申请修改标题。",
+  "connector.demo.name": "示例账户",
+  "view.panel.name": "核对条目",
+  "panel.accessibility": "读取前十个测试条目，按编号核对要修改的标题。",
+  "panel.instructions": "请使用列表中的测试条目编号。确认账户、编号和新标题，修改后重新读取以核对结果。",
+  "panel.empty": "没有可显示的测试条目。",
+  "panel.error": "请检查账户和操作授权。若结果不明，先核对回执再决定是否重试。",
+  "action.items": "读取前 10 个条目",
+  "action.rename": "核对标题修改",
+  "field.id": "条目编号",
+  "field.title": "标题",
+  "field.newTitle": "新标题"
+}
