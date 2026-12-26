@@ -1,0 +1,32 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.articles.name",
+  "accessibility": "@l10n:articles.accessibility",
+  "emptyState": "@l10n:articles.empty",
+  "errorState": "@l10n:articles.error",
+  "state": {"language": "en", "query": ""},
+  "dataSources": [],
+  "actions": [
+    {"id": "search", "name": "@l10n:action.search", "operation": "search",
+      "input": {"language": "$state.language", "query": "$state.query"}}
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.wikipedia.name"},
+    {"type": "text", "text": "@l10n:articles.guide"},
+    {"type": "picker", "id": "language", "required": true, "title": "@l10n:articles.edition",
+      "options": ["en", "zh"], "optionLabels": ["@l10n:articles.english", "@l10n:articles.chinese"]},
+    {"type": "input", "id": "query", "required": true, "title": "@l10n:articles.query"},
+    {"type": "button", "title": "@l10n:action.search", "action": "search"},
+    {"type": "result", "action": "search", "itemsKey": "summary",
+      "fields": ["status", "language", "fetched", "retryAfter"], "columns": {
+        "status": {"label": "@l10n:articles.status"},
+        "language": {"label": "@l10n:articles.edition"},
+        "fetched": {"label": "@l10n:articles.time", "format": "dateTime", "timeZone": "local"},
+        "retryAfter": {"label": "@l10n:articles.wait"}
+      }},
+    {"type": "result", "action": "search", "itemsKey": "items", "fields": ["title", "url"], "columns": {
+      "title": {"label": "@l10n:articles.title"},
+      "url": {"label": "@l10n:articles.url"}
+    }}
+  ]
+}

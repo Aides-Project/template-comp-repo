@@ -69,6 +69,8 @@ and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
 operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
 uses a separate package to demonstrate a read-only count and a change that
 requires review. It needs chat-aware tools and a compatible debug host.
+The [grouped sources guide · 多来源示例](examples/groups/README.md)
+covers a public search and a separate project read with candidate tools.
 
 ## Contributing
 

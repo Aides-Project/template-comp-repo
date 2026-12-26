@@ -23,7 +23,8 @@ Keep test accounts, generated archives and credentials out of Git.
    Remove each unused folder under `examples/` with its matching test.
    The pairs are `host` / `host.test.mjs`, `oauth` / `oauth.test.mjs`,
    `oauth-v2` / `oauth-v2.test.mjs`, `sync` / `sync.test.mjs`,
-   `apple` / `apple.test.mjs`, `chat` / `chat.test.mjs` and
+   `groups` / `groups.test.mjs`, `apple` / `apple.test.mjs`,
+   `chat` / `chat.test.mjs` and
    `locales` / `localization.test.mjs`. The CLI creator omits those examples.
    When adapting the reading list, copy only its runtime files, keep your
    own manifest ID, and move the contract cases to `test/fixtures/contracts.json`.
@@ -72,6 +73,29 @@ fill a blank value with `--apply`. Never put that write permission in CI.
 ~~~sh
 node "$AIDES_COMPONENT_CLI" publication about Aides-Project/comp-minute-notes
 ~~~
+
+## Grouped services
+
+For dedicated service profiles, start with **Grouped sources** in the
+reviewed tools’ `specifications/v1/README.md`. Give each source its own
+connector, native View, grants and tests. Leave unselected sources off.
+Require stable Aides 0.8.3 or later. Check `serviceGroups: 1` and
+`ecosystemServices: 2` on both peers alongside the executable capability.
+If either marker is missing from `inspect`, stop before installation.
+Test only synthetic data until a host, source, publisher and use have
+been reviewed. Never send display-only results to a model or another
+source. Keep the current compatible installation and disabled operations
+on an unsupported upgrade.
+
+### 多来源组件
+
+采用专用服务时，先读已复核工具中 `specifications/v1/README.md` 的
+**Grouped sources**。每个来源单独设置连接器、原生页面、授权和测试。
+保留用户关闭的来源。最低版本为稳定版 Aides 0.8.3。客户端与服务端
+都要支持实际执行能力、`serviceGroups: 1` 和 `ecosystemServices: 2`。
+若 `inspect` 缺任一标记，停止安装。宿主、来源、发行方和用途通过审核
+前仅用合成数据。仅限展示的结果不得交给模型或其他来源。升级不兼容
+时保留现有可用版本和此前关闭的操作。
 
 ## Write for users
 

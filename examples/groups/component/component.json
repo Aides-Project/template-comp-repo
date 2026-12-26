@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sources-example",
+  "name": "Independent sources",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Try a public search and a separate project read in two native views.",
+  "license": "MIT",
+  "connectors": [
+    {"id": "wikipedia", "name": "Wikipedia", "entry": "connector/wikipedia.json"},
+    {"id": "asana", "name": "Asana", "entry": "connector/asana.json"}
+  ],
+  "views": [
+    {"id": "articles", "name": "Find Wikipedia articles", "entry": "views/articles.json", "requires": ["connector:wikipedia"]},
+    {"id": "sections", "name": "Asana project sections", "entry": "views/sections.json", "requires": ["connector:asana"]}
+  ]
+}
