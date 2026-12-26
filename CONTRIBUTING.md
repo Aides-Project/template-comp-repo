@@ -22,6 +22,7 @@ Keep test accounts, generated archives and credentials out of Git.
    `test/creator.test.mjs`. Keep only the examples you need.
    Remove each unused folder under `examples/` with its matching test.
    The pairs are `host` / `host.test.mjs`, `oauth` / `oauth.test.mjs`,
+   `oauth-v2` / `oauth-v2.test.mjs`, `sync` / `sync.test.mjs`,
    `apple` / `apple.test.mjs`, `chat` / `chat.test.mjs` and
    `locales` / `localization.test.mjs`. The CLI creator omits those examples.
    When adapting the reading list, copy only its runtime files, keep your
