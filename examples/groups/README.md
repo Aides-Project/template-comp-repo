@@ -46,16 +46,16 @@ With Asana unavailable, Wikipedia should remain independently usable.
 ## Offline checks
 
 From the template root, use Node.js 24.12 or later. Set
-`AIDES_COMPONENT_CLI` to the absolute `cli/index.mts` path in a reviewed
-checkout containing `schemas/v1/service-groups.json` and
+`AIDES_COMPONENT_CLI` to the absolute `cli/index.mts` path in the
+[pinned checkout](../../README.md#development) containing `schemas/v1/service-groups.json` and
 `sdk/testing/service-groups.mts`. For installation only, set
 `AIDES_DEBUG_SERVER` to a matching absolute debug executable with its
-runner. Leave it unset to test just the tools. The public pin may accept
+runner. Leave it unset to test just the tools. Older tools may accept
 the files while reporting only `service: 1`. The guard below stops in
 that case.
 
 在模板根目录使用 Node.js 24.12 或更新版本。将 `AIDES_COMPONENT_CLI`
-设为同一已复核工具仓中 `cli/index.mts` 的绝对路径，确认含上述 Schema
+设为[工作流锁定版本](../../README.md#development)中 `cli/index.mts` 的绝对路径，确认含上述 Schema
 和 SDK。安装回放另将 `AIDES_DEBUG_SERVER` 设为带配套运行器的调试
 宿主绝对路径，未设置时仅测试工具。旧版工具可能仅返回 `service: 1`，
 下面的检查会停止后续步骤。
