@@ -109,3 +109,29 @@ test('A signed offline v2 mirror can withdraw the table and rejects rollback', c
   assert.deepEqual(profiles[4], {...profiles[0], revision: 5})
   assert.throws(() => verifyOAuth(revisions[0], keys, revisions[3]), /rollback/)
 })
+
+test('Reviewed action purposes stay independent of callers and are never added by the ZIP', checked, async () => {
+  const {parseOAuthSnapshot} = await import(pathToFileURL(join(tools, 'sdk/testing/index.mts')))
+  const draft = read(payload)
+  const row = draft.profiles[0].actions[0]
+  const parse = () => parseOAuthSnapshot(JSON.stringify(draft)).profiles[0].actions[0]
+  // Exercise the build-time grammar only. No modified draft is installed or signed.
+  row.callers = ['view']
+  for (const purpose of ['display', 'localModel', 'cloudModel', 'storage', 'index', 'vector', 'automation']) {
+    row.uses = purpose === 'display' ? ['display'] : ['display', purpose]
+    assert.deepEqual(parse().uses, row.uses)
+    row.uses = [purpose, purpose]
+    assert.throws(parse, {code: 'oauth'})
+    if (purpose !== 'display') {
+      row.uses = [purpose]
+      assert.throws(parse, {code: 'oauth'})
+    }
+  }
+  row.callers = ['agent']
+  row.uses = ['display', 'storage', 'index', 'vector', 'automation']
+  assert.throws(parse, {code: 'oauth'})
+  for (const model of ['localModel', 'cloudModel']) {
+    row.uses = ['display', model]
+    assert.deepEqual(parse().uses, row.uses)
+  }
+})
