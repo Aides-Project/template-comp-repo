@@ -1,5 +1,7 @@
 # Component development
 
+For every new official Aides component, follow the [artwork checklist](artwork/README.md) when choosing the component identity. Deliver and review the two matched SVG icons, transparent paper-cut illustration and wide paper-cut banner in the repository's top-level `artwork/` directory. Keep them outside the runtime package. Independent authors may use the same guidance.
+
 1. Read the README, manifest, active entries, tests, lockfiles and changelog before editing. Confirm the target schema, pinned tools commit, host version and intended purpose. Use the README checkout instructions. Consult .aides-tools/specifications/v1, schemas/v1 and sdk/typescript from that revision. Keep the shared workflow references pinned to the same full commit.
 2. When starting a new project, replace the sample, example tests and documentation. Choose a stable short ID. Keep a single standard Skill for a prompt-only task. Add only the connectors, operations, resources, pages or widgets the user needs. Keep references relative to component/. Retain applicable license notices. Avoid service-specific changes in the Aides host.
 3. Use structured inputs, explicit effects, fixed destinations and narrowly scoped resources. The host owns approvals, credential injection, writes and verification. Keep scripts separate from native pages. Never put tokens, internal documents, personal records, installation hooks or development instructions in runtime assets. Use synthetic fixtures.
