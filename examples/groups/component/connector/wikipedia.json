@@ -1,0 +1,58 @@
+{
+  "operations": [{
+    "id": "search",
+    "name": "Search Wikipedia",
+    "aliases": ["搜索维基百科"],
+    "input": {
+      "type": "object", "additionalProperties": false, "required": ["language", "query"],
+      "properties": {
+        "language": {"type": "string", "enum": ["en", "zh"]},
+        "query": {"type": "string", "minLength": 1, "maxLength": 200}
+      }
+    },
+    "output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "source", "language", "fetched", "items", "summary"],
+      "properties": {
+        "status": {"type": "string", "maxLength": 24},
+        "source": {"type": "string", "enum": ["wikipedia"]},
+        "language": {"type": "string", "enum": ["en", "zh"]},
+        "fetched": {"type": "string", "maxLength": 32},
+        "retryAfter": {"type": "integer", "minimum": 0},
+        "total": {"type": "integer", "minimum": 0},
+        "next": {"type": "string", "maxLength": 1024},
+        "summary": {
+          "type": "array", "minItems": 1, "maxItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["status", "source", "language", "fetched"],
+            "properties": {
+              "status": {"type": "string", "maxLength": 24},
+              "source": {"type": "string", "enum": ["wikipedia"]},
+              "language": {"type": "string", "enum": ["en", "zh"]},
+              "fetched": {"type": "string", "maxLength": 32},
+              "retryAfter": {"type": "integer", "minimum": 0},
+              "next": {"type": "string", "maxLength": 1024}
+            }
+          }
+        },
+        "items": {
+          "type": "array", "maxItems": 10,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["pageid", "title", "url", "snippet"],
+            "properties": {
+              "pageid": {"type": "string", "maxLength": 10},
+              "title": {"type": "string", "maxLength": 512},
+              "url": {"type": "string", "maxLength": 256},
+              "snippet": {"type": "string", "maxLength": 512}
+            }
+          }
+        }
+      }
+    },
+    "effects": ["read", "outbound"],
+    "availability": ["view"],
+    "execution": {"adapter": "host", "version": 1, "capability": "service", "action": "read", "profile": {"id": "wikipedia"}}
+  }]
+}

@@ -1,0 +1,42 @@
+{
+  "connections": [{"id": "asana", "origin": "https://app.asana.com"}],
+  "resources": [{"id": "project", "type": "resource"}],
+  "operations": [{
+    "id": "sections",
+    "name": "List Asana sections",
+    "aliases": ["查看 Asana 分区"],
+    "input": {
+      "type": "object", "additionalProperties": false, "required": ["resource"],
+      "properties": {
+        "resource": {"type": "string", "format": "resource", "minLength": 1, "maxLength": 55}
+      }
+    },
+    "output": {
+      "type": "object", "additionalProperties": false, "required": ["status", "resource", "items"],
+      "properties": {
+        "status": {"type": "string", "enum": ["ok", "partial", "offline", "rateLimited", "empty"]},
+        "resource": {"type": "string", "format": "resource", "minLength": 1, "maxLength": 55},
+        "project": {"type": "string", "maxLength": 512},
+        "projectVersion": {"type": "string", "minLength": 64, "maxLength": 64},
+        "asOf": {"type": "string", "maxLength": 512},
+        "next": {"type": "string", "maxLength": 512},
+        "retryAfter": {"type": "integer", "minimum": 0},
+        "items": {
+          "type": "array", "maxItems": 100,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "title"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 24},
+              "title": {"type": "string", "minLength": 1, "maxLength": 8192}
+            }
+          }
+        }
+      }
+    },
+    "connection": "asana",
+    "resources": ["project"],
+    "effects": ["read", "outbound"],
+    "availability": ["view"],
+    "execution": {"adapter": "host", "version": 1, "capability": "service", "action": "read", "profile": {"id": "asana"}}
+  }]
+}
