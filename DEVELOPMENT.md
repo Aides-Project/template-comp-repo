@@ -114,6 +114,16 @@ results, network loss and late responses. Check receipts before retrying a
 write with an unknown outcome. Report local disconnect and provider-side
 revocation separately.
 
+### Try two independent sources
+
+Use the [bilingual guide](examples/groups/README.md) and
+[contract tests](test/groups.test.mjs) to exercise separate Wikipedia and
+Asana Views. The example is for offline authoring. One source has no
+account and the other requires a reviewed account and a selected project.
+Both operations use a dedicated host adapter and display results in their
+own View. The older workflow pin can parse these operations while missing
+their protocol requirements. Follow the guide before building this example.
+
 ### Try a standard OAuth read
 
 [The optional demo](examples/oauth/component) has a single native View. Its

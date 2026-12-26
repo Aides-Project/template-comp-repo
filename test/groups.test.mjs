@@ -122,6 +122,10 @@ test('Create a clean project, substitute the example, compare builds and verify 
   const manifest = sample('component.json')
   run(['create', root, id, '--template', template, '--description', manifest.description])
   assert.ok(!existsSync(join(root, 'examples')))
+  const policy = readFileSync(join(root, 'CONTRIBUTING.md'), 'utf8')
+  for (const section of ['Grouped services', '多来源组件', 'serviceGroups: 1', 'ecosystemServices: 2']) {
+    assert.ok(policy.includes(section))
+  }
   assert.deepEqual(run(['inspect', runtime]).capabilities, [])
   assert.equal(read(join(runtime, 'component.json')).skills.length, 1)
   renameSync(runtime, join(dir, 'original-skill'))
