@@ -1,0 +1,19 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.inventory.name",
+  "accessibility": "@l10n:inventory.accessibility",
+  "emptyState": "@l10n:inventory.empty",
+  "errorState": "@l10n:inventory.error",
+  "dataSources": [],
+  "actions": [{"id": "status", "name": "@l10n:action.status", "operation": "syncstatus", "input": {}}],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.readwise.name"},
+    {"type": "text", "text": "@l10n:inventory.instructions"},
+    {"type": "button", "title": "@l10n:action.status", "action": "status"},
+    {"type": "result", "action": "status", "fields": ["status", "count", "asOf"], "columns": {
+      "status": {"label": "@l10n:field.status"},
+      "count": {"label": "@l10n:field.count"},
+      "asOf": {"label": "@l10n:field.asOf", "format": "dateTime", "timeZone": "local"}
+    }}
+  ]
+}

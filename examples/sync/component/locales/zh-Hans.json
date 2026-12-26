@@ -1,0 +1,15 @@
+{
+  "component.name": "阅读库状态",
+  "component.description": "查看测试清单并验证独立的搜索契约。",
+  "connector.readwise.name": "划线清单",
+  "connector.readwiseagent.name": "通过 MCP 搜索划线",
+  "view.inventory.name": "同步状态",
+  "inventory.accessibility": "查看上次完成划线同步的时间和数量。",
+  "inventory.instructions": "查看状态不会更新清单。empty 表示尚未完成同步，stale 表示数量可能已过期。",
+  "inventory.empty": "尚未完成同步。",
+  "inventory.error": "请检查清单连接和查看状态的权限。",
+  "action.status": "查看上次同步",
+  "field.status": "状态",
+  "field.count": "划线数量",
+  "field.asOf": "上次完成时间"
+}

@@ -1,0 +1,56 @@
+{
+  "connections": [{"id": "readwiseagent", "origin": "https://mcp2.readwise.io"}],
+  "resources": [{"id": "library", "type": "resource"}],
+  "operations": [
+    {
+      "id": "mcpsearch",
+      "name": "Search highlights with MCP",
+      "description": "Requires an independently reviewed MCP connection and tool. Stop if unavailable.",
+      "connection": "readwiseagent",
+      "resources": ["library"],
+      "effects": ["read", "outbound"],
+      "availability": ["agent"],
+      "execution": {"adapter": "host", "version": 1, "capability": "service", "action": "read", "profile": {"id": "readwiseagent"}},
+      "input": {
+        "type": "object",
+        "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 240}},
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string", "enum": ["ok", "partial", "offline", "unavailable", "empty", "rateLimited", "subscription", "restricted", "stale"]},
+          "asOf": {"type": "string"},
+          "source": {"type": "string"},
+          "resource": {"type": "string", "enum": ["library"]},
+          "items": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "book": {"type": "string"},
+                "text": {"type": "string"},
+                "note": {"type": "string"},
+                "editable": {"type": "boolean"},
+                "position": {"type": "string"},
+                "date": {"type": "string"},
+                "tags": {"type": "string"},
+                "version": {"type": "string"},
+                "url": {"type": "string"}
+              },
+              "required": ["id", "book", "text", "note", "editable", "position", "date", "tags", "version", "url"],
+              "additionalProperties": false
+            }
+          },
+          "next": {"type": "string"},
+          "retryAfter": {"type": "integer", "minimum": 0}
+        },
+        "required": ["status", "asOf", "source", "resource", "items"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

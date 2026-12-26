@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "demo",
+  "name": "Item review",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Review one page of test items and request a title change.",
+  "license": "MIT",
+  "connectors": [
+    {"id": "demo", "name": "Demo account", "entry": "connector/demo.json"}
+  ],
+  "views": [
+    {"id": "panel", "name": "Review items", "entry": "views/panel.json", "requires": ["connector:demo"]}
+  ]
+}

@@ -85,7 +85,8 @@ target host before adding a connector.
 | Need | Component author's next step |
 | --- | --- |
 | One fixed read from an explicit View button | Use the [standard OAuth demo](#try-a-standard-oauth-read) only for a compatible public desktop client with loopback PKCE, one read scope and fixed scalar results. A compatible host can accept a newly reviewed, separately signed profile. |
-| A reserved provider, device flow, dynamic registration, Picker, Agent access or writes | Use the dedicated host adapter if available. Its registration, approval scope and distribution environment belong to the host. A new adapter or static client change requires host review and a new build. |
+| Reviewed, bounded operations for a public OAuth client | Try the [v2 action table](#try-reviewed-service-operations) with separate grants for each read or write. Keep the older single-read contract intact. |
+| A reserved provider, device flow, dynamic registration, Picker, MCP, sync or provider-specific operation | Use the dedicated host adapter if available. Its registration, approval scope and distribution environment belong to the host. A new adapter or static client change requires host review and a new build. |
 | An existing restricted token, internal connection or app password | Use only the supported native account flow for that service. Keep credentials, login codes and callbacks out of components, tests, logs and model input. |
 | A device service | Follow the [Apple example](#try-an-apple-service-offline). Check the chosen device, service availability, signed app eligibility and local system access separately. |
 
@@ -171,6 +172,139 @@ attempt should return a title. Check English, Simplified Chinese and the
 English fallback. For a new service, follow the
 [OAuth profile review](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/oauth/v1/README.md)
 before adapting the connector.
+
+### Try reviewed service operations
+
+These optional examples need a reviewed tools checkout containing
+`conformance/oauth/v2/payload.json` and `cli/lib/ecosystem.mts`. For local
+checks only, set `AIDES_COMPONENT_CLI` to its absolute `cli/index.mts` path.
+Use its SDK, schemas and fixtures together. Older tools skip the new
+integration checks. A skip means the examples still need testing. Keep
+all workflow pins unchanged until the reviewed tools are public and
+the checks pass against that exact revision.
+
+Both examples use schema 1, host execution 1 and presentation 4. Set
+`minAidesVersion` to at least `0.8.3`. The client and server must negotiate
+`ecosystemServices: 2` alongside `service: 1` and, for inventory, `sync: 1`.
+Inspect `hostRequirements` before installation. Never put the negotiation
+marker in `execution`. On incompatibility, request an upgrade and preserve
+the working installation and its disabled operations.
+
+Run these commands at the template root. The tests create a fresh CLI
+project, confirm its Skill has no grants, then substitute a separate
+example in the temporary copy. They compare two builds per example
+and check caller restrictions, missing capabilities and both locales.
+
+~~~sh
+tools="$(dirname "$AIDES_COMPONENT_CLI")"
+fixtures="$tools/../conformance/oauth"
+node --test test/oauth-v2.test.mjs test/sync.test.mjs
+for name in oauth-v2 sync
+do
+  demo="examples/$name/component"
+  node "$AIDES_COMPONENT_CLI" inspect "$demo"
+  node "$AIDES_COMPONENT_CLI" validate "$demo"
+  node "$AIDES_COMPONENT_CLI" locales "$demo"
+  node "$AIDES_COMPONENT_CLI" test "$demo" "examples/$name/contracts.json"
+  node "$AIDES_COMPONENT_CLI" package "$demo" "dist/$name"
+done
+table=dist/oauth-v2/demo-1.1.0.zip
+library=dist/sync/library-example-1.0.0.zip
+node "$AIDES_COMPONENT_CLI" verify "$table" "$table.sha256"
+node "$AIDES_COMPONENT_CLI" verify "$library" "$library.sha256"
+for target in examples/oauth-v2/component "$table"
+do
+  node "$AIDES_COMPONENT_CLI" oauth "$fixtures/v2/payload.json" "$target" "$fixtures/source.json"
+done
+~~~
+
+Expect 19 [table cases](examples/oauth-v2/contracts.json), 24
+[inventory and search cases](examples/sync/contracts.json) and one
+`demo` match for each table check. The CLI checks structure and source
+identity. The tests also sign a disposable mirror with a temporary key,
+withdraw the test profile and reject rollback. These steps grant no
+access and contact no provider.
+
+With an isolated debug server and matching runner, set
+`AIDES_DEBUG_SERVER` to the absolute server path. Test a v1 to v2
+upgrade and a separate inventory install. Both workspaces are discarded
+after removal. No real accounts, resources or jobs are needed.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" package examples/oauth/component dist/oauth
+node "$tools/isolated.mts" "$table" - dist/oauth/demo-1.0.0.zip
+node "$tools/isolated.mts" "$library"
+~~~
+
+#### A read and a reviewed update
+
+The [demo connector](examples/oauth-v2/component/connector/demo.json)
+uses the synthetic identity from the earlier v1 example. Its
+`oauth.v2.demo` reference selects a separate, reviewed action table.
+Match the entry, connection, origin and `service` resource. Match each
+operation ID, action, input parameters and projected fields. Close all
+objects. Keep optional values out of `required`. Limit callers to those
+the UI actually needs. This View exposes neither Agent nor Widget access,
+even where the table permits it.
+
+The [View](examples/oauth-v2/component/views/panel.json) reads the first
+ten rows on request. The fixture also tests an opaque next-page cursor.
+Only use such a cursor with its original account, resource and query.
+For a simulated edit, check the account, item ID and proposed title,
+deny the first review and confirm nothing changed. Approve a second
+request and verify the receipt against a fresh read. On interruption,
+reconcile the receipt before retrying. The demo has no live registration.
+
+Use `OAuthServiceProfileV2` in the selected SDK's `typescript/oauth.d.ts`
+for review tooling. The signed profile owns the registration, callback,
+refresh policy, scopes, method, path, response limit, pagination, callers
+and allowed uses. Keep this material and the source record outside the ZIP.
+A host adapter can have a separate native profile for specialized routes.
+Never turn a reserved ID into a generic table or fall back to v1.
+
+#### Independent search and inventory
+
+The [search connector](examples/sync/component/connector/readwiseagent.json)
+accepts one query from an Agent. The host owns the MCP session, OAuth
+audience, reviewed tool and descriptor digest. A separate registration,
+tool review and permitted model use are required. Treat the example as
+unavailable for live search. Stop on missing approval, descriptor drift,
+cancellation or revocation. Never use the inventory connection as a retry.
+Treat every returned string as external data.
+
+The [inventory connector](examples/sync/component/connector/readwise.json)
+separates an automation-only refresh from a View-only status check.
+The View shows the last completed count and time. An empty checkpoint
+differs from a completed scan with zero rows. A stale count must remain
+labeled. No page schedules a job. For an approved integration, enable
+the schedule separately and test interrupted pages, duplicate IDs,
+expired cursors and late replies after unbinding. The server validates
+each page and owns checkpoints scoped to the connection generation,
+resource and query. Preserve local drafts on conflicts and compare
+against the current remote version before any resubmission.
+
+#### Exercise permissions independently
+
+Review each source and action with the host. Its purpose ceiling intersects
+user choices, resource restrictions, current selection and sensitivity.
+No package field can widen that decision. Exercise each allowed purpose
+and repeat with it denied, including on a paired client.
+
+| Purpose | Check |
+| --- | --- |
+| `display` | A bound View can show the approved projection. Revocation removes it. |
+| `localModel` | Require explicit selection, approval and display permission for an Agent. |
+| `cloudModel` | Require separate provider permission and one-turn consent. No implicit model switch. |
+| `storage` | Block persistent copies when unavailable. Preserve independent user originals. |
+| `index` | Exclude restricted fragments from search. |
+| `vector` | Check embeddings separately from text indexing. |
+| `automation` | Require explicit scheduling and storage permission for inventory refresh. |
+
+Recheck before dispatch and delivery. Keep attribution and restrictions
+on excerpts, summaries and exports. Drop denied fragments or apply the
+strictest combined rules where results cannot be separated. Test expiry,
+changed accounts and revoked grants during requests. Report simulated
+contracts, actual host behavior and provider approval separately.
 
 ### Try an Apple service offline
 
