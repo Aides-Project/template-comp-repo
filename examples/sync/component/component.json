@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "library-example",
+  "name": "Library status",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Check a test inventory and validate a separate search contract.",
+  "license": "MIT",
+  "connectors": [
+    {"id": "readwise", "name": "Highlight inventory", "entry": "connector/readwise.json"},
+    {"id": "readwiseagent", "name": "Highlight search via MCP", "entry": "connector/readwiseagent.json"}
+  ],
+  "views": [
+    {"id": "inventory", "name": "Sync status", "entry": "views/inventory.json", "requires": ["connector:readwise"]}
+  ]
+}
